@@ -1,0 +1,2268 @@
+{
+ "city": {
+  "parcels": 122826,
+  "market_value": 37511903797.0,
+  "annual_taxes": 635682360.4399999,
+  "delinquent_taxes": 33984180.15999999,
+  "parcels_delinquent": 14191,
+  "parcels_foreclosure": 0,
+  "res_1to3_family": 66565,
+  "single_family": 57115,
+  "condo_parcels": 7000,
+  "apartment_parcels": 5659,
+  "vacant_res_land": 13447,
+  "cmha_parcels": 550,
+  "cmha_value": 262355270.0,
+  "exempt_parcels": 15251,
+  "owner_occ_share": 0.6630361300984,
+  "rental_registered_1to3": 0,
+  "median_sf_value": 162790.0,
+  "recent_sales_n": 11368,
+  "median_sale_2023plus": 245000.0,
+  "tax_district": "CINTI CORP-CINTI CSD",
+  "tax_districts": {
+   "CINTI CORP-CINTI CSD": 122826
+  }
+ },
+ "sna": {
+  "South Fairmount": {
+   "parcels": 2109,
+   "market_value": 62505810.0,
+   "annual_taxes": 1511466.7400000002,
+   "delinquent_taxes": 791756.33,
+   "parcels_delinquent": 481,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 646,
+   "single_family": 543,
+   "condo_parcels": 0,
+   "apartment_parcels": 54,
+   "vacant_res_land": 615,
+   "cmha_parcels": 5,
+   "cmha_value": 230490.0,
+   "exempt_parcels": 553,
+   "owner_occ_share": 0.3065015479876161,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 48000.0,
+   "recent_sales_n": 111,
+   "median_sale_2023plus": 81000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 1590
+   }
+  },
+  "Roselawn": {
+   "parcels": 2166,
+   "market_value": 562220220.0,
+   "annual_taxes": 10599479.190000001,
+   "delinquent_taxes": 1484788.92,
+   "parcels_delinquent": 190,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 1326,
+   "single_family": 1196,
+   "condo_parcels": 0,
+   "apartment_parcels": 250,
+   "vacant_res_land": 50,
+   "cmha_parcels": 0,
+   "cmha_value": 0.0,
+   "exempt_parcels": 231,
+   "owner_occ_share": 0.6515837104072398,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 142415.0,
+   "recent_sales_n": 158,
+   "median_sale_2023plus": 217950.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 1837
+   }
+  },
+  "Mt. Lookout": {
+   "parcels": 3080,
+   "market_value": 1129791980.0,
+   "annual_taxes": 20979382.18,
+   "delinquent_taxes": 703039.7300000001,
+   "parcels_delinquent": 97,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 2300,
+   "single_family": 2171,
+   "condo_parcels": 125,
+   "apartment_parcels": 99,
+   "vacant_res_land": 197,
+   "cmha_parcels": 4,
+   "cmha_value": 497330.0,
+   "exempt_parcels": 238,
+   "owner_occ_share": 0.6391304347826087,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 542540.0,
+   "recent_sales_n": 284,
+   "median_sale_2023plus": 679375.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 2217
+   }
+  },
+  "Westwood": {
+   "parcels": 10395,
+   "market_value": 1561295680.0,
+   "annual_taxes": 33697628.92,
+   "delinquent_taxes": 3504425.27,
+   "parcels_delinquent": 920,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 6843,
+   "single_family": 6180,
+   "condo_parcels": 284,
+   "apartment_parcels": 862,
+   "vacant_res_land": 886,
+   "cmha_parcels": 22,
+   "cmha_value": 1717160.0,
+   "exempt_parcels": 776,
+   "owner_occ_share": 0.6327634078620488,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 140145.0,
+   "recent_sales_n": 969,
+   "median_sale_2023plus": 199900.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 8718,
+    "GREEN TWP-CINTI CSD": 2,
+    "CINTI CORP-GREEN-CINTI CSD": 1
+   }
+  },
+  "Mt. Adams": {
+   "parcels": 1746,
+   "market_value": 447806070.0,
+   "annual_taxes": 8346913.46,
+   "delinquent_taxes": 271606.16,
+   "parcels_delinquent": 62,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 490,
+   "single_family": 353,
+   "condo_parcels": 196,
+   "apartment_parcels": 73,
+   "vacant_res_land": 161,
+   "cmha_parcels": 0,
+   "cmha_value": 0.0,
+   "exempt_parcels": 613,
+   "owner_occ_share": 0.4816326530612245,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 570000.0,
+   "recent_sales_n": 79,
+   "median_sale_2023plus": 650000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 1294
+   }
+  },
+  "Millvale": {
+   "parcels": 494,
+   "market_value": 55167140.0,
+   "annual_taxes": 536073.64,
+   "delinquent_taxes": 240901.21000000002,
+   "parcels_delinquent": 99,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 199,
+   "single_family": 180,
+   "condo_parcels": 0,
+   "apartment_parcels": 14,
+   "vacant_res_land": 97,
+   "cmha_parcels": 110,
+   "cmha_value": 23992850.0,
+   "exempt_parcels": 145,
+   "owner_occ_share": 0.4271356783919598,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 44560.0,
+   "recent_sales_n": 19,
+   "median_sale_2023plus": 88000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 346
+   }
+  },
+  "North Fairmount": {
+   "parcels": 2497,
+   "market_value": 50360210.0,
+   "annual_taxes": 1087688.75,
+   "delinquent_taxes": 1077155.64,
+   "parcels_delinquent": 716,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 763,
+   "single_family": 666,
+   "condo_parcels": 0,
+   "apartment_parcels": 20,
+   "vacant_res_land": 956,
+   "cmha_parcels": 16,
+   "cmha_value": 646200.0,
+   "exempt_parcels": 603,
+   "owner_occ_share": 0.31847968545216254,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 46370.0,
+   "recent_sales_n": 104,
+   "median_sale_2023plus": 70000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 1906
+   }
+  },
+  "Sayler Park": {
+   "parcels": 1914,
+   "market_value": 191605240.0,
+   "annual_taxes": 3548438.64,
+   "delinquent_taxes": 284561.31000000006,
+   "parcels_delinquent": 122,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 1298,
+   "single_family": 1240,
+   "condo_parcels": 0,
+   "apartment_parcels": 67,
+   "vacant_res_land": 294,
+   "cmha_parcels": 3,
+   "cmha_value": 200720.0,
+   "exempt_parcels": 110,
+   "owner_occ_share": 0.5932203389830508,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 138910.0,
+   "recent_sales_n": 167,
+   "median_sale_2023plus": 206000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 1417,
+    "DELHI TWP-OAK HILLS LSD": 2
+   }
+  },
+  "Carthage": {
+   "parcels": 1746,
+   "market_value": 141413480.0,
+   "annual_taxes": 3183328.83,
+   "delinquent_taxes": 540121.1699999999,
+   "parcels_delinquent": 237,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 1055,
+   "single_family": 887,
+   "condo_parcels": 0,
+   "apartment_parcels": 54,
+   "vacant_res_land": 101,
+   "cmha_parcels": 6,
+   "cmha_value": 271310.0,
+   "exempt_parcels": 190,
+   "owner_occ_share": 0.4928909952606635,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 80030.0,
+   "recent_sales_n": 152,
+   "median_sale_2023plus": 129500.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 1247
+   }
+  },
+  "Pendleton": {
+   "parcels": 716,
+   "market_value": 488611610.0,
+   "annual_taxes": 12644235.02,
+   "delinquent_taxes": 101983.37,
+   "parcels_delinquent": 31,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 95,
+   "single_family": 59,
+   "condo_parcels": 54,
+   "apartment_parcels": 60,
+   "vacant_res_land": 10,
+   "cmha_parcels": 2,
+   "cmha_value": 10659480.0,
+   "exempt_parcels": 143,
+   "owner_occ_share": 0.5052631578947369,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 468925.0,
+   "recent_sales_n": 19,
+   "median_sale_2023plus": 875000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 466
+   }
+  },
+  "Columbia Tusculum": {
+   "parcels": 1126,
+   "market_value": 382033890.0,
+   "annual_taxes": 6396273.2,
+   "delinquent_taxes": 197891.69,
+   "parcels_delinquent": 54,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 702,
+   "single_family": 662,
+   "condo_parcels": 36,
+   "apartment_parcels": 21,
+   "vacant_res_land": 123,
+   "cmha_parcels": 0,
+   "cmha_value": 0.0,
+   "exempt_parcels": 194,
+   "owner_occ_share": 0.7051282051282052,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 484755.0,
+   "recent_sales_n": 160,
+   "median_sale_2023plus": 476750.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 840
+   }
+  },
+  "Northside": {
+   "parcels": 5811,
+   "market_value": 761090560.0,
+   "annual_taxes": 14270649.97,
+   "delinquent_taxes": 2232347.1799999997,
+   "parcels_delinquent": 473,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 2988,
+   "single_family": 2548,
+   "condo_parcels": 221,
+   "apartment_parcels": 210,
+   "vacant_res_land": 631,
+   "cmha_parcels": 12,
+   "cmha_value": 1474700.0,
+   "exempt_parcels": 785,
+   "owner_occ_share": 0.6295180722891566,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 189315.0,
+   "recent_sales_n": 483,
+   "median_sale_2023plus": 275000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 4669
+   }
+  },
+  "English Woods_North Fairmount": {
+   "parcels": 66,
+   "market_value": 11373890.0,
+   "annual_taxes": 128003.43,
+   "delinquent_taxes": 79232.31,
+   "parcels_delinquent": 22,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 9,
+   "single_family": 8,
+   "condo_parcels": 0,
+   "apartment_parcels": 1,
+   "vacant_res_land": 36,
+   "cmha_parcels": 8,
+   "cmha_value": 10851290.0,
+   "exempt_parcels": 14,
+   "owner_occ_share": 0.3333333333333333,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 57220.0,
+   "recent_sales_n": 3,
+   "median_sale_2023plus": 72000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 63
+   }
+  },
+  "East Price Hill": {
+   "parcels": 8685,
+   "market_value": 608336790.0,
+   "annual_taxes": 11992754.009999998,
+   "delinquent_taxes": 3661934.13,
+   "parcels_delinquent": 1606,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 4420,
+   "single_family": 3543,
+   "condo_parcels": 435,
+   "apartment_parcels": 383,
+   "vacant_res_land": 1795,
+   "cmha_parcels": 68,
+   "cmha_value": 9361420.0,
+   "exempt_parcels": 1105,
+   "owner_occ_share": 0.3592760180995475,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 82180.0,
+   "recent_sales_n": 669,
+   "median_sale_2023plus": 129500.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 6663
+   }
+  },
+  "Oakley": {
+   "parcels": 5804,
+   "market_value": 2136102660.0,
+   "annual_taxes": 41714528.56,
+   "delinquent_taxes": -98671.23999999999,
+   "parcels_delinquent": 205,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 3318,
+   "single_family": 2831,
+   "condo_parcels": 538,
+   "apartment_parcels": 313,
+   "vacant_res_land": 254,
+   "cmha_parcels": 14,
+   "cmha_value": 9766720.0,
+   "exempt_parcels": 298,
+   "owner_occ_share": 0.679324894514768,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 285600.0,
+   "recent_sales_n": 680,
+   "median_sale_2023plus": 400000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 5011,
+    "NORWOOD-NORWOOD CSD": 1
+   }
+  },
+  "Kennedy Heights": {
+   "parcels": 2365,
+   "market_value": 368637700.0,
+   "annual_taxes": 7153848.01,
+   "delinquent_taxes": 588360.7100000001,
+   "parcels_delinquent": 198,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 1722,
+   "single_family": 1620,
+   "condo_parcels": 145,
+   "apartment_parcels": 144,
+   "vacant_res_land": 153,
+   "cmha_parcels": 6,
+   "cmha_value": 605380.0,
+   "exempt_parcels": 109,
+   "owner_occ_share": 0.6155632984901278,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 173690.0,
+   "recent_sales_n": 202,
+   "median_sale_2023plus": 285000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 1976
+   }
+  },
+  "Riverside_Sedamsville": {
+   "parcels": 2241,
+   "market_value": 114211630.0,
+   "annual_taxes": 2207024.03,
+   "delinquent_taxes": 675971.16,
+   "parcels_delinquent": 304,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 541,
+   "single_family": 471,
+   "condo_parcels": 0,
+   "apartment_parcels": 39,
+   "vacant_res_land": 615,
+   "cmha_parcels": 0,
+   "cmha_value": 0.0,
+   "exempt_parcels": 678,
+   "owner_occ_share": 0.34011090573012936,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 44750.0,
+   "recent_sales_n": 76,
+   "median_sale_2023plus": 81500.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 1411
+   }
+  },
+  "Downtown": {
+   "parcels": 3785,
+   "market_value": 4783192600.0,
+   "annual_taxes": 82075857.03,
+   "delinquent_taxes": 694478.3599999999,
+   "parcels_delinquent": 98,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 25,
+   "single_family": 24,
+   "condo_parcels": 512,
+   "apartment_parcels": 176,
+   "vacant_res_land": 3,
+   "cmha_parcels": 0,
+   "cmha_value": 0.0,
+   "exempt_parcels": 913,
+   "owner_occ_share": 0.48,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 517185.0,
+   "recent_sales_n": 1,
+   "median_sale_2023plus": 597500.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 2102
+   }
+  },
+  "Clifton": {
+   "parcels": 3553,
+   "market_value": 968769980.0,
+   "annual_taxes": 18553377.020000003,
+   "delinquent_taxes": 966428.8999999999,
+   "parcels_delinquent": 212,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 1922,
+   "single_family": 1644,
+   "condo_parcels": 79,
+   "apartment_parcels": 362,
+   "vacant_res_land": 357,
+   "cmha_parcels": 1,
+   "cmha_value": 186580.0,
+   "exempt_parcels": 412,
+   "owner_occ_share": 0.6493236212278877,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 357280.0,
+   "recent_sales_n": 225,
+   "median_sale_2023plus": 470000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 2686
+   }
+  },
+  "Mt. Washington": {
+   "parcels": 5481,
+   "market_value": 1017689090.0,
+   "annual_taxes": 20142450.950000003,
+   "delinquent_taxes": 542671.9199999999,
+   "parcels_delinquent": 207,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 3737,
+   "single_family": 3631,
+   "condo_parcels": 143,
+   "apartment_parcels": 248,
+   "vacant_res_land": 255,
+   "cmha_parcels": 12,
+   "cmha_value": 5535720.0,
+   "exempt_parcels": 382,
+   "owner_occ_share": 0.7546160021407546,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 196960.0,
+   "recent_sales_n": 566,
+   "median_sale_2023plus": 270000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 4642,
+    "ANDERSON-FOREST HILLS": 4
+   }
+  },
+  "Over-the-Rhine": {
+   "parcels": 3552,
+   "market_value": 1092081580.0,
+   "annual_taxes": 16632293.66,
+   "delinquent_taxes": 1456201.39,
+   "parcels_delinquent": 237,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 383,
+   "single_family": 228,
+   "condo_parcels": 761,
+   "apartment_parcels": 407,
+   "vacant_res_land": 226,
+   "cmha_parcels": 11,
+   "cmha_value": 4245210.0,
+   "exempt_parcels": 622,
+   "owner_occ_share": 0.35509138381201044,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 425080.0,
+   "recent_sales_n": 70,
+   "median_sale_2023plus": 587500.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 2810
+   }
+  },
+  "Mt. Auburn": {
+   "parcels": 3320,
+   "market_value": 822110110.0,
+   "annual_taxes": 9578340.879999999,
+   "delinquent_taxes": 1187209.68,
+   "parcels_delinquent": 368,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 1274,
+   "single_family": 848,
+   "condo_parcels": 131,
+   "apartment_parcels": 158,
+   "vacant_res_land": 517,
+   "cmha_parcels": 6,
+   "cmha_value": 442570.0,
+   "exempt_parcels": 776,
+   "owner_occ_share": 0.47959183673469385,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 181790.0,
+   "recent_sales_n": 196,
+   "median_sale_2023plus": 297000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 2504
+   }
+  },
+  "Mt. Airy": {
+   "parcels": 2758,
+   "market_value": 457496670.0,
+   "annual_taxes": 9303532.51,
+   "delinquent_taxes": 657443.55,
+   "parcels_delinquent": 230,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 1639,
+   "single_family": 1509,
+   "condo_parcels": 57,
+   "apartment_parcels": 214,
+   "vacant_res_land": 190,
+   "cmha_parcels": 8,
+   "cmha_value": 646150.0,
+   "exempt_parcels": 391,
+   "owner_occ_share": 0.6906650396583283,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 170270.0,
+   "recent_sales_n": 214,
+   "median_sale_2023plus": 220000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 2295,
+    "CINTI CORP-GREEN-CINTI CSD": 2,
+    "COLERAIN-NORTHWEST LSD": 1
+   }
+  },
+  "California": {
+   "parcels": 1199,
+   "market_value": 104034900.0,
+   "annual_taxes": 1280345.85,
+   "delinquent_taxes": 10307.879999999997,
+   "parcels_delinquent": 89,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 284,
+   "single_family": 271,
+   "condo_parcels": 0,
+   "apartment_parcels": 3,
+   "vacant_res_land": 260,
+   "cmha_parcels": 0,
+   "cmha_value": 0.0,
+   "exempt_parcels": 422,
+   "owner_occ_share": 0.41901408450704225,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 151400.0,
+   "recent_sales_n": 29,
+   "median_sale_2023plus": 185000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 831,
+    "ANDERSON-FOREST HILLS": 4
+   }
+  },
+  "East Westwood": {
+   "parcels": 1213,
+   "market_value": 72309170.0,
+   "annual_taxes": 1421240.37,
+   "delinquent_taxes": 330015.2,
+   "parcels_delinquent": 207,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 634,
+   "single_family": 571,
+   "condo_parcels": 0,
+   "apartment_parcels": 74,
+   "vacant_res_land": 373,
+   "cmha_parcels": 9,
+   "cmha_value": 410040.0,
+   "exempt_parcels": 95,
+   "owner_occ_share": 0.3438485804416404,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 60545.0,
+   "recent_sales_n": 84,
+   "median_sale_2023plus": 121500.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 913
+   }
+  },
+  "Linwood": {
+   "parcels": 1625,
+   "market_value": 197936720.0,
+   "annual_taxes": 4741395.42,
+   "delinquent_taxes": 194389.88,
+   "parcels_delinquent": 147,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 335,
+   "single_family": 280,
+   "condo_parcels": 0,
+   "apartment_parcels": 19,
+   "vacant_res_land": 266,
+   "cmha_parcels": 0,
+   "cmha_value": 0.0,
+   "exempt_parcels": 446,
+   "owner_occ_share": 0.3970149253731343,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 118600.0,
+   "recent_sales_n": 46,
+   "median_sale_2023plus": 192500.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 1017
+   }
+  },
+  "CUF": {
+   "parcels": 6299,
+   "market_value": 2392882930.0,
+   "annual_taxes": 20194723.37,
+   "delinquent_taxes": -670046.1499999997,
+   "parcels_delinquent": 398,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 2727,
+   "single_family": 1577,
+   "condo_parcels": 301,
+   "apartment_parcels": 474,
+   "vacant_res_land": 506,
+   "cmha_parcels": 4,
+   "cmha_value": 260350.0,
+   "exempt_parcels": 1580,
+   "owner_occ_share": 0.21672167216721672,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 170950.0,
+   "recent_sales_n": 295,
+   "median_sale_2023plus": 250000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 4659
+   }
+  },
+  "Hartwell": {
+   "parcels": 1588,
+   "market_value": 260914190.0,
+   "annual_taxes": 5297892.199999999,
+   "delinquent_taxes": 429196.36,
+   "parcels_delinquent": 140,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 925,
+   "single_family": 774,
+   "condo_parcels": 26,
+   "apartment_parcels": 85,
+   "vacant_res_land": 110,
+   "cmha_parcels": 6,
+   "cmha_value": 606870.0,
+   "exempt_parcels": 216,
+   "owner_occ_share": 0.5643243243243243,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 117655.0,
+   "recent_sales_n": 131,
+   "median_sale_2023plus": 179000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 1237
+   }
+  },
+  "North Avondale": {
+   "parcels": 1426,
+   "market_value": 357891247.0,
+   "annual_taxes": 7079756.0200000005,
+   "delinquent_taxes": 511348.53,
+   "parcels_delinquent": 122,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 1039,
+   "single_family": 925,
+   "condo_parcels": 120,
+   "apartment_parcels": 82,
+   "vacant_res_land": 89,
+   "cmha_parcels": 1,
+   "cmha_value": 1065610.0,
+   "exempt_parcels": 57,
+   "owner_occ_share": 0.6891241578440809,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 289180.0,
+   "recent_sales_n": 120,
+   "median_sale_2023plus": 348000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 1227
+   }
+  },
+  "Camp Washington": {
+   "parcels": 2743,
+   "market_value": 195835630.0,
+   "annual_taxes": 4660307.79,
+   "delinquent_taxes": 510313.49,
+   "parcels_delinquent": 149,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 224,
+   "single_family": 144,
+   "condo_parcels": 0,
+   "apartment_parcels": 63,
+   "vacant_res_land": 96,
+   "cmha_parcels": 2,
+   "cmha_value": 173750.0,
+   "exempt_parcels": 1137,
+   "owner_occ_share": 0.4107142857142857,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 93075.0,
+   "recent_sales_n": 43,
+   "median_sale_2023plus": 180000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 1366
+   }
+  },
+  "Madisonville": {
+   "parcels": 4998,
+   "market_value": 1395876830.0,
+   "annual_taxes": 28279609.02,
+   "delinquent_taxes": 487955.77999999997,
+   "parcels_delinquent": 399,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 3536,
+   "single_family": 3313,
+   "condo_parcels": 23,
+   "apartment_parcels": 147,
+   "vacant_res_land": 432,
+   "cmha_parcels": 13,
+   "cmha_value": 1119290.0,
+   "exempt_parcels": 405,
+   "owner_occ_share": 0.5851244343891403,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 161775.0,
+   "recent_sales_n": 620,
+   "median_sale_2023plus": 276835.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 4339,
+    "CINCINNATI-MADEIRA CSD": 2,
+    "CINTI CORP-COLUMBIA TWP-CINTI CSD": 1
+   }
+  },
+  "Walnut Hills": {
+   "parcels": 4615,
+   "market_value": 801338400.0,
+   "annual_taxes": 14527812.530000001,
+   "delinquent_taxes": 921610.09,
+   "parcels_delinquent": 413,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 896,
+   "single_family": 550,
+   "condo_parcels": 363,
+   "apartment_parcels": 247,
+   "vacant_res_land": 386,
+   "cmha_parcels": 26,
+   "cmha_value": 7836120.0,
+   "exempt_parcels": 1518,
+   "owner_occ_share": 0.43080357142857145,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 155035.0,
+   "recent_sales_n": 147,
+   "median_sale_2023plus": 260000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 3180
+   }
+  },
+  "Avondale": {
+   "parcels": 5170,
+   "market_value": 1065723870.0,
+   "annual_taxes": 14186115.510000002,
+   "delinquent_taxes": -1419412.9499999997,
+   "parcels_delinquent": 685,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 2022,
+   "single_family": 1345,
+   "condo_parcels": 32,
+   "apartment_parcels": 416,
+   "vacant_res_land": 575,
+   "cmha_parcels": 64,
+   "cmha_value": 21285280.0,
+   "exempt_parcels": 1262,
+   "owner_occ_share": 0.4169139465875371,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 93775.0,
+   "recent_sales_n": 272,
+   "median_sale_2023plus": 150000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 4011
+   }
+  },
+  "Bond Hill": {
+   "parcels": 3598,
+   "market_value": 662639540.0,
+   "annual_taxes": 10806958.21,
+   "delinquent_taxes": 1622568.94,
+   "parcels_delinquent": 439,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 2608,
+   "single_family": 2236,
+   "condo_parcels": 48,
+   "apartment_parcels": 244,
+   "vacant_res_land": 121,
+   "cmha_parcels": 4,
+   "cmha_value": 390850.0,
+   "exempt_parcels": 223,
+   "owner_occ_share": 0.5736196319018405,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 120910.0,
+   "recent_sales_n": 305,
+   "median_sale_2023plus": 199900.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 3001
+   }
+  },
+  "Pleasant Ridge": {
+   "parcels": 3780,
+   "market_value": 759488370.0,
+   "annual_taxes": 15851668.92,
+   "delinquent_taxes": 1005801.38,
+   "parcels_delinquent": 165,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 2828,
+   "single_family": 2601,
+   "condo_parcels": 0,
+   "apartment_parcels": 280,
+   "vacant_res_land": 179,
+   "cmha_parcels": 13,
+   "cmha_value": 3200220.0,
+   "exempt_parcels": 162,
+   "owner_occ_share": 0.7015558698727016,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 218550.0,
+   "recent_sales_n": 438,
+   "median_sale_2023plus": 333000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 3112
+   }
+  },
+  "Winton Hills": {
+   "parcels": 472,
+   "market_value": 174474940.0,
+   "annual_taxes": 3015467.42,
+   "delinquent_taxes": -10010.529999999995,
+   "parcels_delinquent": 17,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 107,
+   "single_family": 104,
+   "condo_parcels": 0,
+   "apartment_parcels": 41,
+   "vacant_res_land": 30,
+   "cmha_parcels": 19,
+   "cmha_value": 37280160.0,
+   "exempt_parcels": 116,
+   "owner_occ_share": 0.5046728971962616,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 149425.0,
+   "recent_sales_n": 10,
+   "median_sale_2023plus": 220950.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 387
+   }
+  },
+  "West Price Hill": {
+   "parcels": 7413,
+   "market_value": 852117640.0,
+   "annual_taxes": 16882859.85,
+   "delinquent_taxes": 2550439.13,
+   "parcels_delinquent": 780,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 5640,
+   "single_family": 4730,
+   "condo_parcels": 86,
+   "apartment_parcels": 273,
+   "vacant_res_land": 573,
+   "cmha_parcels": 23,
+   "cmha_value": 6390610.0,
+   "exempt_parcels": 454,
+   "owner_occ_share": 0.5413120567375886,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 115130.0,
+   "recent_sales_n": 962,
+   "median_sale_2023plus": 170000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 6261,
+    "CINTI-OAK HILLS LSD": 1
+   }
+  },
+  "East End": {
+   "parcels": 3449,
+   "market_value": 417646330.0,
+   "annual_taxes": 7499281.7299999995,
+   "delinquent_taxes": 519184.48,
+   "parcels_delinquent": 230,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 525,
+   "single_family": 423,
+   "condo_parcels": 203,
+   "apartment_parcels": 28,
+   "vacant_res_land": 514,
+   "cmha_parcels": 1,
+   "cmha_value": 94460.0,
+   "exempt_parcels": 1315,
+   "owner_occ_share": 0.5447619047619048,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 259000.0,
+   "recent_sales_n": 87,
+   "median_sale_2023plus": 330000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 2021
+   }
+  },
+  "Hyde Park": {
+   "parcels": 6873,
+   "market_value": 3280919250.0,
+   "annual_taxes": 63249935.8,
+   "delinquent_taxes": 1972054.2599999998,
+   "parcels_delinquent": 261,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 4596,
+   "single_family": 4232,
+   "condo_parcels": 675,
+   "apartment_parcels": 339,
+   "vacant_res_land": 311,
+   "cmha_parcels": 17,
+   "cmha_value": 3393630.0,
+   "exempt_parcels": 517,
+   "owner_occ_share": 0.6855961705831157,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 496570.0,
+   "recent_sales_n": 672,
+   "median_sale_2023plus": 600000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 5589
+   }
+  },
+  "Evanston": {
+   "parcels": 4165,
+   "market_value": 959867070.0,
+   "annual_taxes": 11966378.98,
+   "delinquent_taxes": 1386474.2999999998,
+   "parcels_delinquent": 506,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 2342,
+   "single_family": 1882,
+   "condo_parcels": 211,
+   "apartment_parcels": 105,
+   "vacant_res_land": 247,
+   "cmha_parcels": 12,
+   "cmha_value": 8384470.0,
+   "exempt_parcels": 870,
+   "owner_occ_share": 0.5008539709649872,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 132870.0,
+   "recent_sales_n": 426,
+   "median_sale_2023plus": 263000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 3564
+   }
+  },
+  "College Hill": {
+   "parcels": 6550,
+   "market_value": 1150748190.0,
+   "annual_taxes": 19487140.57,
+   "delinquent_taxes": -421983.1200000001,
+   "parcels_delinquent": 458,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 4782,
+   "single_family": 4556,
+   "condo_parcels": 152,
+   "apartment_parcels": 202,
+   "vacant_res_land": 342,
+   "cmha_parcels": 11,
+   "cmha_value": 1192630.0,
+   "exempt_parcels": 761,
+   "owner_occ_share": 0.671685487243831,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 155895.0,
+   "recent_sales_n": 573,
+   "median_sale_2023plus": 210000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 5374,
+    "CINTI-FINNEYTOWN LSD": 1,
+    "N.COLLEGE HILL-NCH CSD": 1,
+    "SPRINGFIELD-FINNEYTOWN": 1
+   }
+  },
+  "Spring Grove Village": {
+   "parcels": 1363,
+   "market_value": 196264220.0,
+   "annual_taxes": 4056908.59,
+   "delinquent_taxes": 428618.12,
+   "parcels_delinquent": 129,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 735,
+   "single_family": 626,
+   "condo_parcels": 2,
+   "apartment_parcels": 16,
+   "vacant_res_land": 91,
+   "cmha_parcels": 9,
+   "cmha_value": 607410.0,
+   "exempt_parcels": 187,
+   "owner_occ_share": 0.5551020408163265,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 100480.0,
+   "recent_sales_n": 89,
+   "median_sale_2023plus": 160000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 1052
+   }
+  },
+  "East Walnut Hills": {
+   "parcels": 2331,
+   "market_value": 693976460.0,
+   "annual_taxes": 13065891.99,
+   "delinquent_taxes": 614185.66,
+   "parcels_delinquent": 147,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 750,
+   "single_family": 573,
+   "condo_parcels": 757,
+   "apartment_parcels": 113,
+   "vacant_res_land": 138,
+   "cmha_parcels": 5,
+   "cmha_value": 6153480.0,
+   "exempt_parcels": 296,
+   "owner_occ_share": 0.568,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 389500.0,
+   "recent_sales_n": 115,
+   "median_sale_2023plus": 487000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 1987
+   }
+  },
+  "West End": {
+   "parcels": 3937,
+   "market_value": 862057280.0,
+   "annual_taxes": 7960556.24,
+   "delinquent_taxes": 482370.83999999997,
+   "parcels_delinquent": 341,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 619,
+   "single_family": 405,
+   "condo_parcels": 34,
+   "apartment_parcels": 135,
+   "vacant_res_land": 185,
+   "cmha_parcels": 350,
+   "cmha_value": 76530260.0,
+   "exempt_parcels": 1838,
+   "owner_occ_share": 0.49596122778675283,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 268190.0,
+   "recent_sales_n": 101,
+   "median_sale_2023plus": 262605.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 2658
+   }
+  },
+  "Corryville": {
+   "parcels": 1764,
+   "market_value": 1659571490.0,
+   "annual_taxes": 11529583.490000002,
+   "delinquent_taxes": -594483.5100000001,
+   "parcels_delinquent": 70,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 488,
+   "single_family": 273,
+   "condo_parcels": 164,
+   "apartment_parcels": 153,
+   "vacant_res_land": 50,
+   "cmha_parcels": 2,
+   "cmha_value": 148400.0,
+   "exempt_parcels": 674,
+   "owner_occ_share": 0.12295081967213115,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 149045.0,
+   "recent_sales_n": 37,
+   "median_sale_2023plus": 302689.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 1197
+   }
+  },
+  "Riverside": {
+   "parcels": 2007,
+   "market_value": 152179500.0,
+   "annual_taxes": 1998797.1,
+   "delinquent_taxes": 350332.45,
+   "parcels_delinquent": 210,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 465,
+   "single_family": 439,
+   "condo_parcels": 50,
+   "apartment_parcels": 9,
+   "vacant_res_land": 445,
+   "cmha_parcels": 11,
+   "cmha_value": 789860.0,
+   "exempt_parcels": 508,
+   "owner_occ_share": 0.3419354838709677,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 57645.0,
+   "recent_sales_n": 30,
+   "median_sale_2023plus": 123950.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 978,
+    "DELHI TWP-OAK HILLS LSD": 3,
+    "DELHI TWP-CINTI CSD": 1
+   }
+  },
+  "Lower Price Hill_Queensgate": {
+   "parcels": 5612,
+   "market_value": 460174470.0,
+   "annual_taxes": 7140617.409999999,
+   "delinquent_taxes": 595183.83,
+   "parcels_delinquent": 235,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 136,
+   "single_family": 88,
+   "condo_parcels": 0,
+   "apartment_parcels": 40,
+   "vacant_res_land": 230,
+   "cmha_parcels": 93,
+   "cmha_value": 3659900.0,
+   "exempt_parcels": 2078,
+   "owner_occ_share": 0.2867647058823529,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 58080.0,
+   "recent_sales_n": 20,
+   "median_sale_2023plus": 80000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 2191
+   }
+  },
+  "South Cumminsville": {
+   "parcels": 1596,
+   "market_value": 42330630.0,
+   "annual_taxes": 843579.77,
+   "delinquent_taxes": 309212.62,
+   "parcels_delinquent": 204,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 386,
+   "single_family": 356,
+   "condo_parcels": 0,
+   "apartment_parcels": 7,
+   "vacant_res_land": 232,
+   "cmha_parcels": 0,
+   "cmha_value": 0.0,
+   "exempt_parcels": 580,
+   "owner_occ_share": 0.3290155440414508,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 37110.0,
+   "recent_sales_n": 56,
+   "median_sale_2023plus": 74500.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 1076
+   }
+  },
+  "Roll Hill": {
+   "parcels": 420,
+   "market_value": 40138140.0,
+   "annual_taxes": 1088151.98,
+   "delinquent_taxes": -82569.69000000003,
+   "parcels_delinquent": 38,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 63,
+   "single_family": 56,
+   "condo_parcels": 0,
+   "apartment_parcels": 4,
+   "vacant_res_land": 125,
+   "cmha_parcels": 2,
+   "cmha_value": 50340.0,
+   "exempt_parcels": 171,
+   "owner_occ_share": 0.3968253968253968,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 63880.0,
+   "recent_sales_n": 2,
+   "median_sale_2023plus": 24970.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 273
+   }
+  },
+  "Paddock Hills": {
+   "parcels": 411,
+   "market_value": 104878990.0,
+   "annual_taxes": 1992326.1900000002,
+   "delinquent_taxes": 73535.56,
+   "parcels_delinquent": 21,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 244,
+   "single_family": 238,
+   "condo_parcels": 0,
+   "apartment_parcels": 26,
+   "vacant_res_land": 15,
+   "cmha_parcels": 0,
+   "cmha_value": 0.0,
+   "exempt_parcels": 43,
+   "owner_occ_share": 0.7581967213114754,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 222660.0,
+   "recent_sales_n": 29,
+   "median_sale_2023plus": 259900.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 332,
+    "CINTI-NORWOOD CSD": 1
+   }
+  }
+ },
+ "tract": {
+  "39061005500": {
+   "parcels": 1943,
+   "market_value": 798563800.0,
+   "annual_taxes": 15863402.129999997,
+   "delinquent_taxes": 706490.74,
+   "parcels_delinquent": 152,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 1103,
+   "single_family": 1002,
+   "condo_parcels": 23,
+   "apartment_parcels": 88,
+   "vacant_res_land": 174,
+   "cmha_parcels": 7,
+   "cmha_value": 435240.0,
+   "exempt_parcels": 240,
+   "owner_occ_share": 0.5095194922937444,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 166210.0,
+   "recent_sales_n": 178,
+   "median_sale_2023plus": 287500.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 1565,
+    "COLUMBIA-SILV-CINTI": 102,
+    "SILVERTON-CINTI CSD": 2,
+    "CINTI CORP-COLUMBIA TWP-CINTI CSD": 1
+   }
+  },
+  "39061005800": {
+   "parcels": 2580,
+   "market_value": 410983090.0,
+   "annual_taxes": 8155863.370000001,
+   "delinquent_taxes": 822123.04,
+   "parcels_delinquent": 218,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 1876,
+   "single_family": 1774,
+   "condo_parcels": 145,
+   "apartment_parcels": 145,
+   "vacant_res_land": 170,
+   "cmha_parcels": 7,
+   "cmha_value": 679620.0,
+   "exempt_parcels": 139,
+   "owner_occ_share": 0.6220682302771855,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 170050.0,
+   "recent_sales_n": 228,
+   "median_sale_2023plus": 276750.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 1973,
+    "COLUMBIA-RIDGE-CINTI": 194,
+    "SILVERTON-CINTI CSD": 11,
+    "COLUMBIA-SILV-CINTI": 5,
+    "AMBERLEY-CINTI CSD": 1
+   }
+  },
+  "39061006300": {
+   "parcels": 1859,
+   "market_value": 373814530.0,
+   "annual_taxes": 5222948.34,
+   "delinquent_taxes": 974570.8300000001,
+   "parcels_delinquent": 222,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 1489,
+   "single_family": 1323,
+   "condo_parcels": 48,
+   "apartment_parcels": 90,
+   "vacant_res_land": 56,
+   "cmha_parcels": 3,
+   "cmha_value": 302520.0,
+   "exempt_parcels": 50,
+   "owner_occ_share": 0.6178643384822028,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 125510.0,
+   "recent_sales_n": 174,
+   "median_sale_2023plus": 196700.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 1636,
+    "NORWOOD-NORWOOD CSD": 26
+   }
+  },
+  "39061008000": {
+   "parcels": 489,
+   "market_value": 175286940.0,
+   "annual_taxes": 3033636.13,
+   "delinquent_taxes": -10010.529999999999,
+   "parcels_delinquent": 17,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 113,
+   "single_family": 110,
+   "condo_parcels": 0,
+   "apartment_parcels": 40,
+   "vacant_res_land": 33,
+   "cmha_parcels": 19,
+   "cmha_value": 37280160.0,
+   "exempt_parcels": 120,
+   "owner_occ_share": 0.5309734513274337,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 148650.0,
+   "recent_sales_n": 10,
+   "median_sale_2023plus": 220950.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 387,
+    "SPRINGFIELD-FINNEYTOWN": 16,
+    "ELMWOOD PL-ST.BERNARD": 2
+   }
+  },
+  "39061008100": {
+   "parcels": 1163,
+   "market_value": 231687420.0,
+   "annual_taxes": 3359659.96,
+   "delinquent_taxes": -1633585.2200000002,
+   "parcels_delinquent": 95,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 869,
+   "single_family": 836,
+   "condo_parcels": 0,
+   "apartment_parcels": 32,
+   "vacant_res_land": 54,
+   "cmha_parcels": 2,
+   "cmha_value": 193740.0,
+   "exempt_parcels": 115,
+   "owner_occ_share": 0.6789413118527042,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 142215.0,
+   "recent_sales_n": 106,
+   "median_sale_2023plus": 199250.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 990,
+    "SPRINGFIELD-FINNEYTOWN": 49,
+    "SPRINGFIELD-CINTI CSD": 10
+   }
+  },
+  "39061008201": {
+   "parcels": 1908,
+   "market_value": 291590480.0,
+   "annual_taxes": 5800487.79,
+   "delinquent_taxes": 332243.97,
+   "parcels_delinquent": 131,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 1586,
+   "single_family": 1499,
+   "condo_parcels": 0,
+   "apartment_parcels": 43,
+   "vacant_res_land": 128,
+   "cmha_parcels": 2,
+   "cmha_value": 214100.0,
+   "exempt_parcels": 123,
+   "owner_occ_share": 0.6248423707440101,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 152525.0,
+   "recent_sales_n": 196,
+   "median_sale_2023plus": 212500.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 1573
+   }
+  },
+  "39061008202": {
+   "parcels": 1301,
+   "market_value": 251160520.0,
+   "annual_taxes": 4096122.66,
+   "delinquent_taxes": 589299.1900000001,
+   "parcels_delinquent": 120,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 876,
+   "single_family": 783,
+   "condo_parcels": 0,
+   "apartment_parcels": 109,
+   "vacant_res_land": 56,
+   "cmha_parcels": 4,
+   "cmha_value": 508460.0,
+   "exempt_parcels": 136,
+   "owner_occ_share": 0.6506849315068494,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 148535.0,
+   "recent_sales_n": 113,
+   "median_sale_2023plus": 189900.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 1089
+   }
+  },
+  "39061008300": {
+   "parcels": 1934,
+   "market_value": 334545200.0,
+   "annual_taxes": 6963202.42,
+   "delinquent_taxes": 360629.77,
+   "parcels_delinquent": 145,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 1256,
+   "single_family": 1141,
+   "condo_parcels": 67,
+   "apartment_parcels": 153,
+   "vacant_res_land": 88,
+   "cmha_parcels": 3,
+   "cmha_value": 256390.0,
+   "exempt_parcels": 119,
+   "owner_occ_share": 0.7388535031847133,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 171990.0,
+   "recent_sales_n": 227,
+   "median_sale_2023plus": 240000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 1435,
+    "COLERAIN-NORTHWEST LSD": 175,
+    "GREEN TWP-NORTHWEST LSD": 135
+   }
+  },
+  "39061008501": {
+   "parcels": 889,
+   "market_value": 126866020.0,
+   "annual_taxes": 2417928.17,
+   "delinquent_taxes": 309798.55000000005,
+   "parcels_delinquent": 89,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 383,
+   "single_family": 358,
+   "condo_parcels": 32,
+   "apartment_parcels": 54,
+   "vacant_res_land": 100,
+   "cmha_parcels": 5,
+   "cmha_value": 389760.0,
+   "exempt_parcels": 268,
+   "owner_occ_share": 0.5535248041775457,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 180880.0,
+   "recent_sales_n": 45,
+   "median_sale_2023plus": 210000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 625,
+    "CINTI CORP-GREEN-CINTI CSD": 2
+   }
+  },
+  "39061010004": {
+   "parcels": 376,
+   "market_value": 153005260.0,
+   "annual_taxes": 3657775.0,
+   "delinquent_taxes": 130407.37999999999,
+   "parcels_delinquent": 28,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 221,
+   "single_family": 208,
+   "condo_parcels": 0,
+   "apartment_parcels": 82,
+   "vacant_res_land": 10,
+   "cmha_parcels": 1,
+   "cmha_value": 75200.0,
+   "exempt_parcels": 30,
+   "owner_occ_share": 0.7828054298642534,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 208030.0,
+   "recent_sales_n": 37,
+   "median_sale_2023plus": 215000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 348
+   }
+  },
+  "39061010900": {
+   "parcels": 1170,
+   "market_value": 209911420.0,
+   "annual_taxes": 4525311.63,
+   "delinquent_taxes": 264532.88,
+   "parcels_delinquent": 80,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 687,
+   "single_family": 622,
+   "condo_parcels": 55,
+   "apartment_parcels": 92,
+   "vacant_res_land": 42,
+   "cmha_parcels": 1,
+   "cmha_value": 122720.0,
+   "exempt_parcels": 101,
+   "owner_occ_share": 0.6273653566229985,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 126870.0,
+   "recent_sales_n": 91,
+   "median_sale_2023plus": 190000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 961,
+    "GREEN TWP-CINTI CSD": 53
+   }
+  },
+  "39061011000": {
+   "parcels": 1113,
+   "market_value": 170957230.0,
+   "annual_taxes": 3916932.57,
+   "delinquent_taxes": 809336.01,
+   "parcels_delinquent": 131,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 656,
+   "single_family": 577,
+   "condo_parcels": 0,
+   "apartment_parcels": 130,
+   "vacant_res_land": 28,
+   "cmha_parcels": 0,
+   "cmha_value": 0.0,
+   "exempt_parcels": 114,
+   "owner_occ_share": 0.5960365853658537,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 121000.0,
+   "recent_sales_n": 85,
+   "median_sale_2023plus": 182000.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 759,
+    "SPRINGFIELD-CINTI CSD": 203
+   }
+  },
+  "39061011100": {
+   "parcels": 1674,
+   "market_value": 259092240.0,
+   "annual_taxes": 5571997.430000001,
+   "delinquent_taxes": 323888.36,
+   "parcels_delinquent": 98,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 1466,
+   "single_family": 1466,
+   "condo_parcels": 0,
+   "apartment_parcels": 15,
+   "vacant_res_land": 58,
+   "cmha_parcels": 1,
+   "cmha_value": 121220.0,
+   "exempt_parcels": 87,
+   "owner_occ_share": 0.762619372442019,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 174305.0,
+   "recent_sales_n": 162,
+   "median_sale_2023plus": 237450.0,
+   "tax_district": "CINTI CORP-CINTI CSD",
+   "tax_districts": {
+    "CINTI CORP-CINTI CSD": 1058,
+    "SPRINGFIELD-FINNEYTOWN": 424,
+    "CINTI-FINNEYTOWN LSD": 1
+   }
+  },
+  "39061021506": {
+   "parcels": 1331,
+   "market_value": 237281720.0,
+   "annual_taxes": 5106290.49,
+   "delinquent_taxes": 841401.07,
+   "parcels_delinquent": 111,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 1130,
+   "single_family": 1130,
+   "condo_parcels": 0,
+   "apartment_parcels": 12,
+   "vacant_res_land": 20,
+   "cmha_parcels": 0,
+   "cmha_value": 0.0,
+   "exempt_parcels": 24,
+   "owner_occ_share": 0.7088495575221239,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 155860.0,
+   "recent_sales_n": 177,
+   "median_sale_2023plus": 244900.0,
+   "tax_district": "FOREST PARK-WINTON WDS",
+   "tax_districts": {
+    "FOREST PARK-WINTON WDS": 1275,
+    "FOREST PK-NORTHWEST": 35,
+    "FAIRFIELD-FOR.PK.-NW": 6,
+    "SPRINGDALE-PRINCETON CSD": 2
+   }
+  },
+  "39061021509": {
+   "parcels": 3012,
+   "market_value": 500390360.0,
+   "annual_taxes": 9738916.52,
+   "delinquent_taxes": 541609.1499999999,
+   "parcels_delinquent": 263,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 2292,
+   "single_family": 2284,
+   "condo_parcels": 0,
+   "apartment_parcels": 25,
+   "vacant_res_land": 349,
+   "cmha_parcels": 14,
+   "cmha_value": 1026660.0,
+   "exempt_parcels": 127,
+   "owner_occ_share": 0.6164921465968587,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 144215.0,
+   "recent_sales_n": 386,
+   "median_sale_2023plus": 220000.0,
+   "tax_district": "SPRINGFIELD-MT.HEALTHY",
+   "tax_districts": {
+    "SPRINGFIELD-MT.HEALTHY": 1227,
+    "COLERAIN-MT.HEALTHY": 734,
+    "COLERAIN-NORTHWEST LSD": 656,
+    "SPRINGFIELD-WINTON WDS": 32,
+    "SPRINGFIELD-NORTHWEST": 1
+   }
+  },
+  "39061021602": {
+   "parcels": 1351,
+   "market_value": 157624100.0,
+   "annual_taxes": 3061476.3899999997,
+   "delinquent_taxes": 389295.89,
+   "parcels_delinquent": 168,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 1091,
+   "single_family": 1091,
+   "condo_parcels": 177,
+   "apartment_parcels": 1,
+   "vacant_res_land": 30,
+   "cmha_parcels": 3,
+   "cmha_value": 384360.0,
+   "exempt_parcels": 19,
+   "owner_occ_share": 0.5453712190650779,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 118100.0,
+   "recent_sales_n": 205,
+   "median_sale_2023plus": 205000.0,
+   "tax_district": "SPRINGFIELD-MT.HEALTHY",
+   "tax_districts": {
+    "SPRINGFIELD-MT.HEALTHY": 1300
+   }
+  },
+  "39061021701": {
+   "parcels": 1184,
+   "market_value": 219329130.0,
+   "annual_taxes": 3278137.3899999997,
+   "delinquent_taxes": 217504.65,
+   "parcels_delinquent": 73,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 828,
+   "single_family": 798,
+   "condo_parcels": 0,
+   "apartment_parcels": 41,
+   "vacant_res_land": 70,
+   "cmha_parcels": 2,
+   "cmha_value": 230020.0,
+   "exempt_parcels": 88,
+   "owner_occ_share": 0.6690821256038647,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 149835.0,
+   "recent_sales_n": 122,
+   "median_sale_2023plus": 214500.0,
+   "tax_district": "MT.HEALTHY-MT.HEALTHY",
+   "tax_districts": {
+    "MT.HEALTHY-MT.HEALTHY": 886,
+    "SPRINGFIELD-MT.HEALTHY": 140,
+    "N.COLLEGE HILL-NCH CSD": 17,
+    "MTHEALTHY-SPGFLD-MTHLTY": 1
+   }
+  },
+  "39061021802": {
+   "parcels": 2079,
+   "market_value": 162897340.0,
+   "annual_taxes": 3010339.9000000004,
+   "delinquent_taxes": 284237.45999999996,
+   "parcels_delinquent": 192,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 1648,
+   "single_family": 1603,
+   "condo_parcels": 22,
+   "apartment_parcels": 23,
+   "vacant_res_land": 290,
+   "cmha_parcels": 8,
+   "cmha_value": 359830.0,
+   "exempt_parcels": 50,
+   "owner_occ_share": 0.45691747572815533,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 104525.0,
+   "recent_sales_n": 276,
+   "median_sale_2023plus": 179250.0,
+   "tax_district": "N.COLLEGE HILL-NCH CSD",
+   "tax_districts": {
+    "N.COLLEGE HILL-NCH CSD": 1669,
+    "N.COLLEGE HILL-NORTHWEST": 10,
+    "COLERAIN-NORTHWEST LSD": 7,
+    "CINTI CORP-CINTI CSD": 3
+   }
+  },
+  "39061022700": {
+   "parcels": 1990,
+   "market_value": 121791940.0,
+   "annual_taxes": 3086766.77,
+   "delinquent_taxes": 726471.25,
+   "parcels_delinquent": 365,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 967,
+   "single_family": 917,
+   "condo_parcels": 0,
+   "apartment_parcels": 33,
+   "vacant_res_land": 405,
+   "cmha_parcels": 2,
+   "cmha_value": 2975190.0,
+   "exempt_parcels": 350,
+   "owner_occ_share": 0.4126163391933816,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 67435.0,
+   "recent_sales_n": 97,
+   "median_sale_2023plus": 105000.0,
+   "tax_district": "LINCOLN HTS-PRINCETON",
+   "tax_districts": {
+    "LINCOLN HTS-PRINCETON": 1627,
+    "WOODLAWN-PRINCETON CSD": 3
+   }
+  },
+  "39061023201": {
+   "parcels": 1983,
+   "market_value": 236564340.0,
+   "annual_taxes": 4603279.25,
+   "delinquent_taxes": 308191.33999999997,
+   "parcels_delinquent": 145,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 994,
+   "single_family": 889,
+   "condo_parcels": 97,
+   "apartment_parcels": 105,
+   "vacant_res_land": 80,
+   "cmha_parcels": 1,
+   "cmha_value": 85340.0,
+   "exempt_parcels": 214,
+   "owner_occ_share": 0.5321931589537223,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 101600.0,
+   "recent_sales_n": 152,
+   "median_sale_2023plus": 159950.0,
+   "tax_district": "READING-READING CSD",
+   "tax_districts": {
+    "READING-READING CSD": 1467,
+    "SYCAMORE-SYC FD-READING": 123,
+    "CINTI CORP-CINTI CSD": 27,
+    "EVENDALE-LOCKLAND CSD": 1
+   }
+  },
+  "39061023400": {
+   "parcels": 1967,
+   "market_value": 209261450.0,
+   "annual_taxes": 5314662.4,
+   "delinquent_taxes": 511189.4,
+   "parcels_delinquent": 167,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 1364,
+   "single_family": 1259,
+   "condo_parcels": 92,
+   "apartment_parcels": 170,
+   "vacant_res_land": 162,
+   "cmha_parcels": 3,
+   "cmha_value": 239410.0,
+   "exempt_parcels": 69,
+   "owner_occ_share": 0.5491202346041055,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 127120.0,
+   "recent_sales_n": 176,
+   "median_sale_2023plus": 225000.0,
+   "tax_district": "GOLF MANOR-CINTI CSD",
+   "tax_districts": {
+    "GOLF MANOR-CINTI CSD": 1566,
+    "CINTI CORP-CINTI CSD": 7,
+    "COLUMBIA-RIDGE-CINTI": 6
+   }
+  },
+  "39061023800": {
+   "parcels": 2865,
+   "market_value": 485108220.0,
+   "annual_taxes": 9572745.920000002,
+   "delinquent_taxes": 1172983.75,
+   "parcels_delinquent": 174,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 2122,
+   "single_family": 2004,
+   "condo_parcels": 0,
+   "apartment_parcels": 189,
+   "vacant_res_land": 152,
+   "cmha_parcels": 4,
+   "cmha_value": 351140.0,
+   "exempt_parcels": 128,
+   "owner_occ_share": 0.6220546654099905,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 178245.0,
+   "recent_sales_n": 291,
+   "median_sale_2023plus": 280000.0,
+   "tax_district": "SILVERTON-CINTI CSD",
+   "tax_districts": {
+    "SILVERTON-CINTI CSD": 1867,
+    "SILVERTON-DEER PARK CSD": 181,
+    "MADEIRA-MADEIRA CSD": 104,
+    "COLUMBIA-SILV-CINTI": 79,
+    "CINTI CORP-CINTI CSD": 27
+   }
+  },
+  "39061027400": {
+   "parcels": 2698,
+   "market_value": 239597000.0,
+   "annual_taxes": 5101367.73,
+   "delinquent_taxes": 736925.4,
+   "parcels_delinquent": 267,
+   "parcels_foreclosure": 0,
+   "res_1to3_family": 1354,
+   "single_family": 1210,
+   "condo_parcels": 0,
+   "apartment_parcels": 109,
+   "vacant_res_land": 155,
+   "cmha_parcels": 14,
+   "cmha_value": 1159860.0,
+   "exempt_parcels": 270,
+   "owner_occ_share": 0.5472673559822747,
+   "rental_registered_1to3": 0,
+   "median_sf_value": 81030.0,
+   "recent_sales_n": 211,
+   "median_sale_2023plus": 155000.0,
+   "tax_district": "LOCKLAND-LOCKLAND CSD",
+   "tax_districts": {
+    "LOCKLAND-LOCKLAND CSD": 1678,
+    "ARLINGTON HTS-LOCKLAND": 448,
+    "READING-READING CSD": 31,
+    "CINTI CORP-CINTI CSD": 2,
+    "SYCAMORE-SYC FD-READING": 1,
+    "LINCOLN HTS-PRINCETON": 1
+   }
+  }
+ },
+ "tract_sna_weights": {
+  "39061010004": {
+   "Westwood": 1.0
+  },
+  "39061010003": {
+   "Westwood": 1.0
+  },
+  "39061004605": {
+   "Mt. Washington": 0.9651
+  },
+  "39061005302": {
+   "Oakley": 1.0
+  },
+  "39061005301": {
+   "Oakley": 1.0
+  },
+  "39061006500": {
+   "North Avondale": 0.8212,
+   "Paddock Hills": 0.1788
+  },
+  "39061006600": {
+   "Avondale": 1.0
+  },
+  "39061006800": {
+   "Avondale": 1.0
+  },
+  "39061006900": {
+   "Avondale": 1.0
+  },
+  "39061007000": {
+   "Clifton": 1.0
+  },
+  "39061007100": {
+   "Clifton": 1.0
+  },
+  "39061010005": {
+   "West Price Hill": 1.0
+  },
+  "39061004604": {
+   "Mt. Washington": 0.6509
+  },
+  "39061026300": {
+   "Lower Price Hill_Queensgate": 1.0
+  },
+  "39061026500": {
+   "Downtown": 0.8614,
+   "West End": 0.1386
+  },
+  "39061026400": {
+   "West End": 1.0
+  },
+  "39061026900": {
+   "West End": 1.0
+  },
+  "39061026700": {
+   "Walnut Hills": 1.0
+  },
+  "39061027000": {
+   "Avondale": 1.0
+  },
+  "39061026800": {
+   "Mt. Adams": 1.0
+  },
+  "39061027100": {
+   "Roselawn": 1.0
+  },
+  "39061027200": {
+   "South Fairmount": 1.0
+  },
+  "39061026600": {
+   "East End": 1.0
+  },
+  "39061009800": {
+   "West Price Hill": 1.0
+  },
+  "39061009901": {
+   "West Price Hill": 0.8781
+  },
+  "39061009902": {
+   "West Price Hill": 0.9768
+  },
+  "39061010002": {
+   "Westwood": 0.8423,
+   "East Westwood": 0.1577
+  },
+  "39061010201": {
+   "Westwood": 0.9074
+  },
+  "39061005702": {
+   "Pleasant Ridge": 0.9827
+  },
+  "39061005800": {
+   "Kennedy Heights": 0.9275
+  },
+  "39061005900": {
+   "Pleasant Ridge": 0.9977
+  },
+  "39061006100": {
+   "Carthage": 1.0
+  },
+  "39061006300": {
+   "Bond Hill": 0.9859
+  },
+  "39061006400": {
+   "Bond Hill": 1.0
+  },
+  "39061009700": {
+   "West Price Hill": 0.9134
+  },
+  "39061004602": {
+   "Mt. Washington": 0.7458
+  },
+  "39061004603": {
+   "Mt. Washington": 0.8799
+  },
+  "39061004702": {
+   "Linwood": 1.0
+  },
+  "39061004500": {
+   "California": 0.5605
+  },
+  "39061006000": {
+   "Hartwell": 0.7081
+  },
+  "39061010100": {
+   "Westwood": 0.9966
+  },
+  "39061002600": {
+   "CUF": 1.0
+  },
+  "39061002700": {
+   "CUF": 0.9952
+  },
+  "39061002800": {
+   "Camp Washington": 1.0
+  },
+  "39061002900": {
+   "CUF": 1.0
+  },
+  "39061003000": {
+   "CUF": 1.0
+  },
+  "39061003200": {
+   "Corryville": 1.0
+  },
+  "39061003300": {
+   "Corryville": 1.0
+  },
+  "39061003600": {
+   "Walnut Hills": 0.9931
+  },
+  "39061007500": {
+   "Northside": 1.0
+  },
+  "39061007700": {
+   "Millvale": 0.3515,
+   "South Cumminsville": 0.6485
+  },
+  "39061007800": {
+   "Northside": 1.0
+  },
+  "39061007900": {
+   "Northside": 1.0
+  },
+  "39061008000": {
+   "Winton Hills": 0.9608
+  },
+  "39061008100": {
+   "College Hill": 0.9756
+  },
+  "39061010300": {
+   "Riverside_Sedamsville": 0.9983
+  },
+  "39061004100": {
+   "Evanston": 0.6519,
+   "East Walnut Hills": 0.3481
+  },
+  "39061004200": {
+   "East Walnut Hills": 1.0
+  },
+  "39061004701": {
+   "Mt. Lookout": 0.4933,
+   "Columbia Tusculum": 0.5067
+  },
+  "39061004800": {
+   "Mt. Lookout": 0.9978
+  },
+  "39061008201": {
+   "College Hill": 1.0
+  },
+  "39061008202": {
+   "College Hill": 1.0
+  },
+  "39061008300": {
+   "Mt. Airy": 0.8211
+  },
+  "39061002500": {
+   "CUF": 1.0
+  },
+  "39061010400": {
+   "Riverside": 0.9924
+  },
+  "39061010500": {
+   "Sayler Park": 0.9882
+  },
+  "39061010600": {
+   "Sayler Park": 1.0
+  },
+  "39061010700": {
+   "West Price Hill": 0.6611
+  },
+  "39061010800": {
+   "Madisonville": 0.9913
+  },
+  "39061008400": {
+   "College Hill": 1.0
+  },
+  "39061010900": {
+   "Westwood": 0.9688
+  },
+  "39061011000": {
+   "Roselawn": 0.7608
+  },
+  "39061011100": {
+   "College Hill": 0.7191
+  },
+  "39061003700": {
+   "Walnut Hills": 1.0
+  },
+  "39061003800": {
+   "Evanston": 1.0
+  },
+  "39061003900": {
+   "Evanston": 1.0
+  },
+  "39061004000": {
+   "Evanston": 1.0
+  },
+  "39061008501": {
+   "Mt. Airy": 0.9979
+  },
+  "39061008502": {
+   "Roll Hill": 1.0
+  },
+  "39061021401": {
+   "West Price Hill": 0.022
+  },
+  "39061008800": {
+   "Westwood": 0.5064,
+   "East Westwood": 0.4936
+  },
+  "39061009200": {
+   "East Price Hill": 1.0
+  },
+  "39061009300": {
+   "East Price Hill": 1.0
+  },
+  "39061009400": {
+   "East Price Hill": 1.0
+  },
+  "39061009500": {
+   "East Price Hill": 1.0
+  },
+  "39061009600": {
+   "East Price Hill": 1.0
+  },
+  "39061020811": {
+   "Mt. Airy": 0.0908
+  },
+  "39061024200": {
+   "Madisonville": 0.1501
+  },
+  "39061004900": {
+   "Hyde Park": 1.0
+  },
+  "39061005000": {
+   "Hyde Park": 1.0
+  },
+  "39061005100": {
+   "Hyde Park": 1.0
+  },
+  "39061005200": {
+   "Oakley": 1.0
+  },
+  "39061005400": {
+   "Oakley": 1.0
+  },
+  "39061005500": {
+   "Madisonville": 0.9769
+  },
+  "39061005600": {
+   "Madisonville": 0.7773
+  },
+  "39061005701": {
+   "Pleasant Ridge": 0.9983
+  },
+  "39061008601": {
+   "North Fairmount": 0.9849
+  },
+  "39061000200": {
+   "West End": 1.0
+  },
+  "39061000700": {
+   "Downtown": 1.0
+  },
+  "39061000900": {
+   "Over-the-Rhine": 1.0
+  },
+  "39061001000": {
+   "Over-the-Rhine": 1.0
+  },
+  "39061001100": {
+   "Pendleton": 1.0
+  },
+  "39061001600": {
+   "Over-the-Rhine": 1.0
+  },
+  "39061007200": {
+   "Clifton": 1.0
+  },
+  "39061007300": {
+   "Spring Grove Village": 1.0
+  },
+  "39061001700": {
+   "Over-the-Rhine": 1.0
+  },
+  "39061001800": {
+   "Mt. Auburn": 1.0
+  },
+  "39061001900": {
+   "Walnut Hills": 1.0
+  },
+  "39061002000": {
+   "East Walnut Hills": 1.0
+  },
+  "39061002200": {
+   "Mt. Auburn": 1.0
+  },
+  "39061002300": {
+   "Mt. Auburn": 1.0
+  },
+  "39061007400": {
+   "Northside": 1.0
+  },
+  "39061010202": {
+   "Westwood": 1.0
+  }
+ }
+}

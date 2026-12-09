@@ -1,0 +1,677 @@
+{
+ "period": [
+  "2025-12-08",
+  "2026-12-08"
+ ],
+ "sna": {
+  "South Fairmount": {
+   "property_12m": 120,
+   "violent_12m": 18,
+   "vacant_open": 4
+  },
+  "Roselawn": {
+   "property_12m": 283,
+   "violent_12m": 74,
+   "abatements_2020plus": 2,
+   "vacant_open": 23
+  },
+  "Mt. Lookout": {
+   "violent_12m": 4,
+   "property_12m": 29,
+   "abatements_2020plus": 85,
+   "abatements_new_2020plus": 54,
+   "vacant_open": 6
+  },
+  "Westwood": {
+   "violent_12m": 174,
+   "property_12m": 1218,
+   "abatements_2020plus": 10,
+   "abatements_new_2020plus": 3,
+   "vacant_open": 85
+  },
+  "Mt. Adams": {
+   "property_12m": 17,
+   "violent_12m": 1,
+   "abatements_2020plus": 18,
+   "abatements_new_2020plus": 9,
+   "vacant_open": 1
+  },
+  "Millvale": {
+   "violent_12m": 39,
+   "property_12m": 77,
+   "vacant_open": 2
+  },
+  "North Fairmount": {
+   "violent_12m": 23,
+   "property_12m": 56,
+   "abatements_2020plus": 1,
+   "vacant_open": 8
+  },
+  "Sayler Park": {
+   "property_12m": 27,
+   "violent_12m": 3,
+   "abatements_2020plus": 19,
+   "abatements_new_2020plus": 19,
+   "vacant_open": 14
+  },
+  "Carthage": {
+   "violent_12m": 19,
+   "property_12m": 137,
+   "abatements_2020plus": 2,
+   "vacant_open": 8
+  },
+  "Pendleton": {
+   "violent_12m": 15,
+   "property_12m": 95,
+   "abatements_2020plus": 24,
+   "abatements_new_2020plus": 8
+  },
+  "Columbia Tusculum": {
+   "property_12m": 11,
+   "abatements_2020plus": 17,
+   "abatements_new_2020plus": 14,
+   "vacant_open": 5
+  },
+  "Northside": {
+   "property_12m": 283,
+   "violent_12m": 44,
+   "abatements_2020plus": 81,
+   "abatements_new_2020plus": 15,
+   "vacant_open": 11
+  },
+  "English Woods_North Fairmount": {
+   "violent_12m": 7,
+   "property_12m": 18
+  },
+  "East Price Hill": {
+   "property_12m": 581,
+   "violent_12m": 127,
+   "abatements_2020plus": 29,
+   "abatements_new_2020plus": 5,
+   "vacant_open": 32
+  },
+  "Oakley": {
+   "property_12m": 610,
+   "violent_12m": 13,
+   "abatements_2020plus": 109,
+   "abatements_new_2020plus": 55,
+   "vacant_open": 5
+  },
+  "Kennedy Heights": {
+   "violent_12m": 13,
+   "property_12m": 52,
+   "abatements_2020plus": 11,
+   "abatements_new_2020plus": 3,
+   "vacant_open": 24
+  },
+  "Riverside_Sedamsville": {
+   "property_12m": 63,
+   "violent_12m": 10,
+   "vacant_open": 3
+  },
+  "Downtown": {
+   "violent_12m": 75,
+   "property_12m": 870,
+   "abatements_2020plus": 114,
+   "abatements_new_2020plus": 17,
+   "vacant_open": 1
+  },
+  "Clifton": {
+   "violent_12m": 28,
+   "property_12m": 257,
+   "abatements_2020plus": 25,
+   "abatements_new_2020plus": 5,
+   "vacant_open": 3
+  },
+  "Mt. Washington": {
+   "violent_12m": 15,
+   "property_12m": 92,
+   "abatements_2020plus": 4,
+   "abatements_new_2020plus": 1,
+   "vacant_open": 16
+  },
+  "Over-the-Rhine": {
+   "violent_12m": 113,
+   "property_12m": 741,
+   "abatements_2020plus": 120,
+   "abatements_new_2020plus": 14,
+   "vacant_open": 3
+  },
+  "Mt. Auburn": {
+   "violent_12m": 20,
+   "property_12m": 203,
+   "abatements_2020plus": 66,
+   "abatements_new_2020plus": 35,
+   "vacant_open": 11
+  },
+  "Mt. Airy": {
+   "violent_12m": 66,
+   "property_12m": 237,
+   "abatements_2020plus": 4,
+   "vacant_open": 14
+  },
+  "California": {
+   "property_12m": 3,
+   "abatements_2020plus": 9,
+   "abatements_new_2020plus": 8,
+   "vacant_open": 3
+  },
+  "East Westwood": {
+   "property_12m": 70,
+   "violent_12m": 27,
+   "vacant_open": 7
+  },
+  "Linwood": {
+   "property_12m": 36,
+   "violent_12m": 2,
+   "abatements_2020plus": 3,
+   "abatements_new_2020plus": 1,
+   "vacant_open": 4
+  },
+  "CUF": {
+   "property_12m": 744,
+   "violent_12m": 78,
+   "abatements_2020plus": 18,
+   "abatements_new_2020plus": 10,
+   "vacant_open": 17
+  },
+  "Hartwell": {
+   "violent_12m": 19,
+   "property_12m": 99,
+   "abatements_2020plus": 1,
+   "vacant_open": 7
+  },
+  "North Avondale": {
+   "property_12m": 50,
+   "violent_12m": 7,
+   "abatements_2020plus": 14,
+   "abatements_new_2020plus": 1,
+   "vacant_open": 20
+  },
+  "Camp Washington": {
+   "property_12m": 203,
+   "violent_12m": 30,
+   "abatements_2020plus": 6,
+   "vacant_open": 1
+  },
+  "Madisonville": {
+   "violent_12m": 23,
+   "property_12m": 130,
+   "abatements_2020plus": 116,
+   "abatements_new_2020plus": 34,
+   "vacant_open": 53
+  },
+  "Walnut Hills": {
+   "property_12m": 415,
+   "violent_12m": 77,
+   "abatements_2020plus": 58,
+   "abatements_new_2020plus": 5,
+   "vacant_open": 15
+  },
+  "Avondale": {
+   "violent_12m": 184,
+   "property_12m": 478,
+   "abatements_2020plus": 38,
+   "abatements_new_2020plus": 20,
+   "vacant_open": 44
+  },
+  "Bond Hill": {
+   "violent_12m": 44,
+   "property_12m": 165,
+   "abatements_2020plus": 26,
+   "abatements_new_2020plus": 15,
+   "vacant_open": 52
+  },
+  "Pleasant Ridge": {
+   "violent_12m": 14,
+   "property_12m": 96,
+   "abatements_2020plus": 30,
+   "abatements_new_2020plus": 8,
+   "vacant_open": 20
+  },
+  "Winton Hills": {
+   "violent_12m": 92,
+   "property_12m": 173,
+   "abatements_2020plus": 1
+  },
+  "West Price Hill": {
+   "property_12m": 460,
+   "violent_12m": 97,
+   "abatements_2020plus": 9,
+   "vacant_open": 63
+  },
+  "East End": {
+   "property_12m": 38,
+   "violent_12m": 1,
+   "abatements_2020plus": 44,
+   "abatements_new_2020plus": 39
+  },
+  "Hyde Park": {
+   "violent_12m": 13,
+   "property_12m": 102,
+   "abatements_2020plus": 138,
+   "abatements_new_2020plus": 54,
+   "vacant_open": 14
+  },
+  "Evanston": {
+   "violent_12m": 45,
+   "property_12m": 181,
+   "abatements_2020plus": 136,
+   "abatements_new_2020plus": 57,
+   "vacant_open": 51
+  },
+  "College Hill": {
+   "property_12m": 254,
+   "violent_12m": 40,
+   "abatements_2020plus": 7,
+   "abatements_new_2020plus": 2,
+   "vacant_open": 34
+  },
+  "Spring Grove Village": {
+   "violent_12m": 21,
+   "property_12m": 113,
+   "abatements_2020plus": 2,
+   "vacant_open": 5
+  },
+  "East Walnut Hills": {
+   "violent_12m": 7,
+   "property_12m": 108,
+   "abatements_2020plus": 40,
+   "abatements_new_2020plus": 13,
+   "vacant_open": 2
+  },
+  "West End": {
+   "property_12m": 318,
+   "violent_12m": 108,
+   "abatements_2020plus": 23,
+   "vacant_open": 7
+  },
+  "Corryville": {
+   "property_12m": 365,
+   "violent_12m": 40,
+   "abatements_2020plus": 9,
+   "abatements_new_2020plus": 1
+  },
+  "Riverside": {
+   "property_12m": 12,
+   "vacant_open": 5
+  },
+  "Lower Price Hill_Queensgate": {
+   "property_12m": 143,
+   "violent_12m": 21,
+   "abatements_2020plus": 3,
+   "vacant_open": 1
+  },
+  "South Cumminsville": {
+   "violent_12m": 11,
+   "property_12m": 36,
+   "abatements_2020plus": 1,
+   "vacant_open": 1
+  },
+  "Roll Hill": {
+   "violent_12m": 34,
+   "property_12m": 79
+  },
+  "Paddock Hills": {
+   "violent_12m": 12,
+   "property_12m": 44,
+   "abatements_2020plus": 1,
+   "abatements_new_2020plus": 1,
+   "vacant_open": 4
+  }
+ },
+ "tract": {
+  "39061021802": {
+   "violent_12m": 1
+  },
+  "39061010004": {
+   "violent_12m": 24
+  },
+  "39061010003": {
+   "violent_12m": 25
+  },
+  "39061004605": {
+   "violent_12m": 3
+  },
+  "39061005302": {
+   "violent_12m": 3
+  },
+  "39061005301": {
+   "violent_12m": 5
+  },
+  "39061025800": {
+   "violent_12m": 1
+  },
+  "39061006500": {
+   "violent_12m": 19
+  },
+  "39061006600": {
+   "violent_12m": 31
+  },
+  "39061006800": {
+   "violent_12m": 63
+  },
+  "39061006900": {
+   "violent_12m": 29
+  },
+  "39061007000": {
+   "violent_12m": 14
+  },
+  "39061007100": {
+   "violent_12m": 1
+  },
+  "39061010005": {
+   "violent_12m": 7
+  },
+  "39061004604": {
+   "violent_12m": 7
+  },
+  "39061026300": {
+   "violent_12m": 21
+  },
+  "39061026500": {
+   "violent_12m": 34
+  },
+  "39061026400": {
+   "violent_12m": 34
+  },
+  "39061022601": {
+   "violent_12m": 1
+  },
+  "39061026900": {
+   "violent_12m": 46
+  },
+  "39061026700": {
+   "violent_12m": 31
+  },
+  "39061027000": {
+   "violent_12m": 60
+  },
+  "39061026800": {
+   "violent_12m": 1
+  },
+  "39061027100": {
+   "violent_12m": 32
+  },
+  "39061027200": {
+   "violent_12m": 18
+  },
+  "39061026600": {
+   "violent_12m": 1
+  },
+  "39061009800": {
+   "violent_12m": 12
+  },
+  "39061009901": {
+   "violent_12m": 5
+  },
+  "39061009902": {
+   "violent_12m": 17
+  },
+  "39061010002": {
+   "violent_12m": 48
+  },
+  "39061010201": {
+   "violent_12m": 27
+  },
+  "39061025402": {
+   "violent_12m": 2
+  },
+  "39061005702": {
+   "violent_12m": 5
+  },
+  "39061005800": {
+   "violent_12m": 13
+  },
+  "39061005900": {
+   "violent_12m": 2
+  },
+  "39061006100": {
+   "violent_12m": 19
+  },
+  "39061006300": {
+   "violent_12m": 16
+  },
+  "39061006400": {
+   "violent_12m": 28
+  },
+  "39061009700": {
+   "violent_12m": 51
+  },
+  "39061025700": {
+   "violent_12m": 1
+  },
+  "39061004602": {
+   "violent_12m": 5
+  },
+  "39061004702": {
+   "violent_12m": 2
+  },
+  "39061006000": {
+   "violent_12m": 19
+  },
+  "39061023222": {
+   "violent_12m": 1
+  },
+  "39061010100": {
+   "violent_12m": 21
+  },
+  "39061020902": {
+   "violent_12m": 3
+  },
+  "39061002600": {
+   "violent_12m": 10
+  },
+  "39061002700": {
+   "violent_12m": 6
+  },
+  "39061002800": {
+   "violent_12m": 30
+  },
+  "39061002900": {
+   "violent_12m": 32
+  },
+  "39061003000": {
+   "violent_12m": 9
+  },
+  "39061003200": {
+   "violent_12m": 16
+  },
+  "39061003300": {
+   "violent_12m": 24
+  },
+  "39061003600": {
+   "violent_12m": 17
+  },
+  "39061007500": {
+   "violent_12m": 2
+  },
+  "39061007700": {
+   "violent_12m": 49
+  },
+  "39061007800": {
+   "violent_12m": 25
+  },
+  "39061007900": {
+   "violent_12m": 9
+  },
+  "39061008000": {
+   "violent_12m": 92
+  },
+  "39061008100": {
+   "violent_12m": 5
+  },
+  "39061010300": {
+   "violent_12m": 10
+  },
+  "39061004100": {
+   "violent_12m": 7
+  },
+  "39061004200": {
+   "violent_12m": 2
+  },
+  "39061004800": {
+   "violent_12m": 4
+  },
+  "39061008201": {
+   "violent_12m": 13
+  },
+  "39061008202": {
+   "violent_12m": 10
+  },
+  "39061008300": {
+   "violent_12m": 26
+  },
+  "39061002500": {
+   "violent_12m": 20
+  },
+  "39061010400": {
+   "violent_12m": 1
+  },
+  "39061010500": {
+   "violent_12m": 2
+  },
+  "39061010600": {
+   "violent_12m": 1
+  },
+  "39061010700": {
+   "violent_12m": 5
+  },
+  "39061010800": {
+   "violent_12m": 1
+  },
+  "39061008400": {
+   "violent_12m": 11
+  },
+  "39061010900": {
+   "violent_12m": 17
+  },
+  "39061011000": {
+   "violent_12m": 43
+  },
+  "39061003700": {
+   "violent_12m": 22
+  },
+  "39061003800": {
+   "violent_12m": 23
+  },
+  "39061003900": {
+   "violent_12m": 12
+  },
+  "39061004000": {
+   "violent_12m": 5
+  },
+  "39061008501": {
+   "violent_12m": 35
+  },
+  "39061008502": {
+   "violent_12m": 34
+  },
+  "39061021202": {
+   "violent_12m": 1
+  },
+  "39061008800": {
+   "violent_12m": 24
+  },
+  "39061009200": {
+   "violent_12m": 31
+  },
+  "39061009300": {
+   "violent_12m": 27
+  },
+  "39061009400": {
+   "violent_12m": 25
+  },
+  "39061009500": {
+   "violent_12m": 29
+  },
+  "39061009600": {
+   "violent_12m": 15
+  },
+  "39061020811": {
+   "violent_12m": 7
+  },
+  "39061023800": {
+   "violent_12m": 1
+  },
+  "39061024200": {
+   "violent_12m": 3
+  },
+  "39061004900": {
+   "violent_12m": 4
+  },
+  "39061005000": {
+   "violent_12m": 6
+  },
+  "39061005100": {
+   "violent_12m": 3
+  },
+  "39061005200": {
+   "violent_12m": 1
+  },
+  "39061005400": {
+   "violent_12m": 4
+  },
+  "39061005500": {
+   "violent_12m": 13
+  },
+  "39061005600": {
+   "violent_12m": 6
+  },
+  "39061005701": {
+   "violent_12m": 7
+  },
+  "39061008601": {
+   "violent_12m": 31
+  },
+  "39061000200": {
+   "violent_12m": 18
+  },
+  "39061000700": {
+   "violent_12m": 53
+  },
+  "39061000900": {
+   "violent_12m": 25
+  },
+  "39061001000": {
+   "violent_12m": 30
+  },
+  "39061001100": {
+   "violent_12m": 15
+  },
+  "39061001600": {
+   "violent_12m": 29
+  },
+  "39061007200": {
+   "violent_12m": 13
+  },
+  "39061007300": {
+   "violent_12m": 20
+  },
+  "39061001700": {
+   "violent_12m": 29
+  },
+  "39061001800": {
+   "violent_12m": 2
+  },
+  "39061001900": {
+   "violent_12m": 8
+  },
+  "39061002000": {
+   "violent_12m": 3
+  },
+  "39061002200": {
+   "violent_12m": 12
+  },
+  "39061002300": {
+   "violent_12m": 5
+  },
+  "39061007400": {
+   "violent_12m": 8
+  },
+  "39061010202": {
+   "violent_12m": 15
+  }
+ },
+ "crime_unmatched": 133
+}

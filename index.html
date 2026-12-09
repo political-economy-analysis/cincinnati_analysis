@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cincinnati HOPE VI Candidate Neighborhoods</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data/basemap.js"></script>
+<script src="data/data.js"></script>
+<script src="data/notes.js"></script>
+<style>
+:root {
+  --surface-0: #f6f6f4; --surface-1: #ffffff; --border: #e2e2de;
+  --text-primary: #191919; --text-secondary: #666666; --text-tertiary: #8a8a86;
+  --cand: #f47230; --cmha: #6a4ce2; --accent: #257de0; --nbr: #191919;
+  --seq-1: #cce3fd; --seq-2: #9dc8f7; --seq-3: #6aabf1; --seq-4: #338ced; --seq-5: #2370cd; --seq-6: #1757ac; --seq-7: #0e3d7e;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  color: var(--text-primary); background: var(--surface-0); }
+header { display: flex; align-items: center; gap: 20px; padding: 10px 16px; background: var(--surface-1); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+header h1 { font-size: 16px; margin: 0; font-weight: 650; }
+header .sub { color: var(--text-secondary); font-size: 12px; }
+.controls { display: flex; gap: 14px; align-items: center; margin-left: auto; flex-wrap: wrap; font-size: 13px; }
+.controls label { display: flex; gap: 6px; align-items: center; color: var(--text-secondary); }
+select, button, textarea { font: inherit; }
+select { padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-1); color: var(--text-primary); }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
+.seg button { border: 0; background: var(--surface-1); padding: 4px 10px; cursor: pointer; color: var(--text-secondary); }
+.seg button.on { background: var(--text-primary); color: #fff; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 520px; height: calc(100% - 57px); }
+#map { height: 100%; background: #e9eef2; }
+.maplbl { width: 0; height: 0; overflow: visible; pointer-events: none; }
+.maplbl .in { display: inline-block; white-space: nowrap; transform: translate(-50%, -50%); text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+.maplbl.place { font-size: 10.5px; color: #8a877f; }
+.maplbl.water { font-size: 11px; font-style: italic; color: #4f7fae; text-shadow: none; }
+.maplbl.state { font-size: 13px; letter-spacing: .25em; color: #6e6b63; font-weight: 600; }
+.maplbl.county { font-size: 10.5px; letter-spacing: .12em; color: #8a877f; }
+.maplbl.cand .in { font-size: 11.5px; font-weight: 700; color: #7a2e0c; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 4px #fff; transform: translate(-50%, -160%); }
+.maplbl.nbr .in, .maplbl.self .in { background: #fff; border: 1.5px solid #0e3d7e; border-radius: 6px; padding: 1px 6px; text-align: center; line-height: 1.15; text-shadow: none; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.maplbl.nbr b, .maplbl.self b { display: block; font-size: 13px; color: #0e3d7e; font-variant-numeric: tabular-nums; }
+.maplbl.nbr small, .maplbl.self small { display: block; font-size: 9.5px; color: #555; }
+.maplbl.self .in { border-color: #7a2e0c; border-width: 2px; }
+.maplbl.self b { color: #7a2e0c; }
+#map.focus .leaflet-overlay-pane, #map.focus .leaflet-sna-pane { opacity: 0.35; }
+#map.focus .sna-label { display: none; }
+.maplbl.city { font-size: 12px; letter-spacing: .14em; color: #191919; font-weight: 700; text-align: center; line-height: 1.2; }
+aside { display: flex; flex-direction: column; border-left: 1px solid var(--border); background: var(--surface-1); min-height: 0; }
+.tabs { display: flex; border-bottom: 1px solid var(--border); }
+.tabs button { flex: 1; border: 0; background: none; padding: 10px 4px; cursor: pointer; color: var(--text-secondary); border-bottom: 2px solid transparent; font-weight: 550; }
+.tabs button.on { color: var(--text-primary); border-bottom-color: var(--text-primary); }
+.pane { display: none; overflow: auto; padding: 14px 16px 40px; flex: 1; }
+.pane.on { display: block; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+th { text-align: right; font-weight: 600; color: var(--text-secondary); padding: 6px 5px; border-bottom: 1px solid var(--border); cursor: pointer; white-space: nowrap; position: sticky; top: -14px; background: var(--surface-1); }
+th:first-child, td:first-child, th.l, td.l { text-align: left; }
+td { text-align: right; padding: 5px; border-bottom: 1px solid #f0f0ec; }
+tr.row { cursor: pointer; }
+tr.row:hover, tr.row.hl { background: #f3f7fd; }
+.star { color: var(--cand); }
+.muted { color: var(--text-secondary); }
+.small { font-size: 12px; }
+.hovercard { position: absolute; z-index: 1000; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 8px; box-shadow: 0 4px 18px rgba(0,0,0,.12); padding: 10px 12px; width: 300px; font-size: 12.5px; display: none; }
+.hovercard h3 { margin: 0 0 2px; font-size: 14px; }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.kv span:nth-child(odd) { color: var(--text-secondary); }
+.legend { background: var(--surface-1); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 12px; line-height: 1.5; min-width: 190px; }
+.legend .ramp { display: flex; margin: 4px 0 2px; }
+.legend .ramp span { flex: 1; height: 10px; }
+.legend .ramp span + span { margin-left: 2px; }
+.legend .ends { display: flex; justify-content: space-between; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.sw { display: inline-block; width: 14px; height: 10px; vertical-align: middle; margin-right: 6px; border-radius: 2px; }
+.report h2 { font-size: 18px; margin: 0 0 2px; }
+.report h4 { margin: 18px 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-secondary); }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+.badge { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: #f0f0ec; color: var(--text-primary); }
+.badge.cand { background: #fde7dc; }
+.metric { display: grid; grid-template-columns: 1fr 92px 92px 110px; gap: 8px; align-items: center; padding: 4px 0; border-bottom: 1px solid #f2f2ee; font-variant-numeric: tabular-nums; font-size: 12.5px; }
+.metric .v { text-align: right; font-weight: 600; }
+.metric .c { text-align: right; color: var(--text-secondary); }
+.metric.head { font-size: 11px; color: var(--text-tertiary); border-bottom: 1px solid var(--border); }
+.metric.head .v { font-weight: 500; }
+.bar { position: relative; height: 8px; background: #f0f0ec; border-radius: 4px; }
+.bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--seq-4); }
+.bar b { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text-primary); }
+ul.take { padding-left: 18px; margin: 6px 0; }
+ul.take li { margin: 3px 0; }
+.notes { background: #fffaf3; border: 1px solid #f6e3cc; border-radius: 8px; padding: 8px 10px; white-space: pre-wrap; }
+textarea { width: 100%; min-height: 70px; border: 1px solid var(--border); border-radius: 6px; padding: 6px; }
+.btn { border: 1px solid var(--border); background: var(--surface-1); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+a { color: #1b64be; }
+.sna-label { font-size: 10.5px; color: #444; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; white-space: nowrap; font-weight: 600; background: none; border: 0; box-shadow: none; }
+.sna-label::before { display: none; }
+.intro p { margin: 6px 0 10px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Cincinnati HOPE VI candidate neighborhoods</h1>
+    <div class="sub">Candidate tracts from Chetty et al. (2026), with Cincinnati neighborhood boundaries, census, parcel, tax, and crime data</div>
+  </div>
+  <div class="controls">
+    <span class="seg" id="geoSeg"><button data-g="tract" class="on">Tracts</button><button data-g="sna">Neighborhoods</button></span>
+    <label>Color by <select id="metric"></select></label>
+    <label><input type="checkbox" id="showSna" checked> Neighborhood lines</label>
+    <label><input type="checkbox" id="showCmha" checked> Public housing parcels</label>
+    <label><input type="checkbox" id="cityOnly" checked> City candidates only</label>
+    <label><input type="checkbox" id="dimOut"> Dim outside city</label>
+  </div>
+</header>
+<main>
+  <div id="map"></div>
+  <aside>
+    <div class="tabs">
+      <button data-t="report" class="on">Report</button>
+      <button data-t="cands">Candidates</button>
+      <button data-t="nbhd">Neighborhoods</button>
+      <button data-t="src">Sources</button>
+    </div>
+    <div class="pane on" id="pane-report"></div>
+    <div class="pane" id="pane-cands"></div>
+    <div class="pane" id="pane-nbhd"></div>
+    <div class="pane" id="pane-src"></div>
+  </aside>
+</main>
+<div class="hovercard" id="hover"></div>
+<script>
+const D = window.DATA, N = window.NOTES || { shortlist: [], tracts: {}, sna: {} };
+const T = D.tracts, S = D.sna, C = D.city;
+const LS = 'hopevi-cincy-notes-v1';
+const local = JSON.parse(localStorage.getItem(LS) || '{"tracts":{},"sna":{},"star":{}}');
+const saveLocal = () => localStorage.setItem(LS, JSON.stringify(local));
+
+// ---------- formatting ----------
+const isNum = v => v !== null && v !== undefined && !Number.isNaN(v);
+const fPct = (v, d = 0) => isNum(v) ? (v * 100).toFixed(d) + '%' : '–';
+const fMoney = v => isNum(v) ? '$' + Math.round(v).toLocaleString() : '–';
+const fBig = v => !isNum(v) ? '–' : v >= 1e9 ? '$' + (v / 1e9).toFixed(2) + 'B' : v >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'M' : fMoney(v);
+const fNum = v => isNum(v) ? Math.round(v).toLocaleString() : '–';
+const fRank = v => isNum(v) ? (v * 100).toFixed(1) : '–';
+const fDec = (v, d = 1) => isNum(v) ? v.toFixed(d) : '–';
+const tractNo = id => { const s = id.slice(5), n = parseInt(s.slice(0, 4), 10), x = s.slice(4); return x === '00' ? String(n) : n + '.' + x; };
+const TWPS = ['SPRINGFIELD', 'COLERAIN', 'ANDERSON', 'DELHI', 'SYCAMORE', 'SYMMES', 'COLUMBIA', 'MIAMI', 'WHITEWATER', 'CROSBY'];
+function jurisdiction(dist) {
+  if (!dist) return null;
+  let j = dist.split('-')[0].trim();
+  if (j === 'CINTI CORP') return 'Cincinnati';
+  j = j.replace(/\bHTS\b/, 'HEIGHTS').replace(/^MT\./, 'MOUNT ').replace(/^N\./, 'NORTH ').replace(/^ST\./, 'ST. ').replace(/\bPL\b/, 'PLACE').replace(/\bPK\b/, 'PARK').replace(/\bTWP\b/, '');
+  j = j.toLowerCase().replace(/\b\w/g, c => c.toUpperCase()).trim();
+  if (TWPS.includes(dist.split('-')[0].trim().split(' ')[0])) j += ' Twp';
+  return j;
+}
+function place(t) {
+  if (t.sna) return t.sna;
+  const j = t.parcels && jurisdiction(t.parcels.tax_district);
+  return j || (t.city !== t.nbhd ? t.nbhd : t.city);
+}
+const tName = id => (N.tracts[id] && N.tracts[id].name) || place(T[id]);
+const inCity = t => !!t.sna;
+const starred = id => id in local.star ? local.star[id] : N.shortlist.includes(id);
+
+// ---------- derived metrics ----------
+const per1k = (n, pop) => isNum(n) && pop ? n / pop * 1000 : null;
+const P = o => o.parcels || {};
+const sharePar = (o, k) => P(o).parcels ? (P(o)[k] || 0) / P(o).parcels : null;
+const M = {
+  tract: [
+    { k: 'none', label: 'None (outlines only)', get: () => null, fmt: () => '' },
+    { k: 'mobility', label: 'Upward mobility (income rank, p25)', get: t => t.mobility, fmt: fRank },
+    { k: 'gap', label: 'Opportunity gap (vs 10 nearest)', get: t => t.gap, fmt: fRank },
+    { k: 'poverty', label: 'Poverty rate', get: t => t.poverty, fmt: fPct },
+    { k: 'income', label: 'Median household income', get: t => t.income, fmt: fMoney },
+    { k: 'share_black', label: 'Share Black', get: t => t.share_black, fmt: fPct },
+    { k: 'rent', label: 'Median rent', get: t => t.rent, fmt: fMoney },
+    { k: 'kids', label: 'Children (under 18)', get: t => t.kids, fmt: fNum },
+  ],
+  sna: [
+    { k: 'none', label: 'None (outlines only)', get: () => null, fmt: () => '' },
+    { k: 'mobility', label: 'Upward mobility (income rank, p25)', get: s => s.mobility, fmt: fRank },
+    { k: 'poverty', label: 'Poverty rate', get: s => s.poverty, fmt: fPct },
+    { k: 'income', label: 'Median household income (approx.)', get: s => s.income, fmt: fMoney },
+    { k: 'sfv', label: 'Median single-family market value', get: s => P(s).median_sf_value, fmt: fMoney },
+    { k: 'sale', label: 'Median home sale price, 2023+', get: s => P(s).median_sale_2023plus, fmt: fMoney },
+    { k: 'own', label: 'Owner-occupied share (1–3 family)', get: s => P(s).owner_occ_share, fmt: fPct },
+    { k: 'delq', label: 'Share of parcels tax-delinquent', get: s => sharePar(s, 'parcels_delinquent'), fmt: v => fPct(v, 1) },
+    { k: 'vac', label: 'Vacant residential lots (share of parcels)', get: s => sharePar(s, 'vacant_res_land'), fmt: v => fPct(v, 1) },
+    { k: 'viol', label: 'Violent crimes per 1,000 residents (12 mo)', get: s => per1k(s.open.violent_12m, s.pop), fmt: v => fDec(v) },
+    { k: 'abate', label: 'Residential tax abatements since 2020', get: s => s.open.abatements_2020plus || 0, fmt: fNum },
+    { k: 'cmha', label: 'CMHA (public housing) parcels', get: s => P(s).cmha_parcels || 0, fmt: fNum },
+    { k: 'share_black', label: 'Share Black', get: s => s.share_black, fmt: fPct },
+  ],
+};
+
+// ---------- map ----------
+const map = L.map('map', { zoomSnap: 0.25, preferCanvas: false, maxBounds: [[38.7, -85.2], [39.75, -83.85]], minZoom: 9.5 })
+  .setView([39.16, -84.5], 11.25);
+map.attributionControl.addAttribution('Base map: US Census TIGER/Line');
+
+// ---------- custom vector base map (no tiles) ----------
+const B = window.BASEMAP;
+const pane = (name, z, interactive = false) => { map.createPane(name); map.getPane(name).style.zIndex = z; if (!interactive) map.getPane(name).style.pointerEvents = 'none'; };
+pane('landPane', 200); pane('maskPane', 402); pane('roadPane', 404); pane('waterPane', 406); pane('linePane', 408);
+pane('snaPane', 410, true); pane('cmhaPane', 420, true); pane('nbrPane', 430, true); pane('candPane', 440, true); pane('labelPane', 450);
+const CINCY = '3915000';
+// land: states, then other municipalities, then the city itself in white
+L.geoJSON(B.states, { pane: 'landPane', interactive: false, style: { stroke: false, fillColor: '#efeee9', fillOpacity: 1 } }).addTo(map);
+L.geoJSON(B.places, { pane: 'landPane', interactive: false, filter: f => f.properties.id !== CINCY,
+  style: { color: '#d3d1c8', weight: 0.8, fillColor: '#e6e5df', fillOpacity: 1 } }).addTo(map);
+const cityFeat = B.places.features.find(f => f.properties.id === CINCY);
+L.geoJSON(cityFeat, { pane: 'landPane', interactive: false, style: { stroke: false, fillColor: '#ffffff', fillOpacity: 1 } }).addTo(map);
+// dim everything outside the city (above the tract colors, below the outlines)
+const cityRings = (cityFeat.geometry.type === 'Polygon' ? [cityFeat.geometry.coordinates] : cityFeat.geometry.coordinates)
+  .map(poly => poly[0].map(([x, y]) => [y, x]));
+const outsideMask = L.polygon([[[-90, -180], [-90, 180], [90, 180], [90, -180]], ...cityRings],
+  { pane: 'maskPane', interactive: false, stroke: false, fillColor: '#efeee9', fillOpacity: document.getElementById('dimOut').checked ? 0.62 : 0 }).addTo(map);
+// interstates
+L.geoJSON(B.interstates, { pane: 'roadPane', interactive: false, style: { color: '#d2cfc6', weight: 1.2, opacity: 0.9 } }).addTo(map);
+// water
+L.geoJSON(B.water, { pane: 'waterPane', interactive: false, style: { stroke: false, fillColor: '#a9cbe8', fillOpacity: 1 } }).addTo(map);
+L.geoJSON(B.streams, { pane: 'waterPane', interactive: false, style: f => ({ color: '#8fbbe2',
+  weight: /Mill Crk|Miami Riv|Licking Riv/.test(f.properties.NAME) ? 2.2 : 1.2, opacity: 1 }) }).addTo(map);
+// boundaries: counties, states, city limits
+L.geoJSON(B.counties, { pane: 'linePane', interactive: false, style: { color: '#8a877f', weight: 1, dashArray: '6 4', fill: false } }).addTo(map);
+L.geoJSON(B.states, { pane: 'linePane', interactive: false, style: { color: '#5e5b54', weight: 2, dashArray: '10 4 2 4', fill: false } }).addTo(map);
+L.geoJSON(cityFeat, { pane: 'linePane', interactive: false, style: { color: '#191919', weight: 2.4, fill: false } }).addTo(map);
+
+// labels
+const lbl = (latlng, html, cls, minZoom) => ({ m: L.marker(latlng, { pane: 'labelPane', interactive: false,
+  icon: L.divIcon({ className: 'maplbl ' + cls, html: `<span class="in">${html}</span>`, iconSize: [0, 0] }) }), minZoom });
+const labels = [];
+B.places.features.filter(f => f.properties.id !== CINCY && f.properties.area > 2.5e6)
+  .forEach(f => labels.push(lbl([f.properties.lat, f.properties.lon], f.properties.name, 'place', f.properties.area > 15e6 ? 11.5 : 13)));
+// river labels: snap a rough target point to the nearest vertex of the named river
+function snapTo(prefix, lat, lon) {
+  let best = null, bd = Infinity;
+  [...B.water.features, ...B.streams.features].filter(f => (f.properties.NAME || '').startsWith(prefix)).forEach(f => {
+    const g = f.geometry, lines = g.type === 'Polygon' ? g.coordinates : g.type === 'MultiPolygon' ? g.coordinates.flat()
+      : g.type === 'LineString' ? [g.coordinates] : g.coordinates;
+    lines.forEach(line => line.forEach(([x, y]) => { const d = (x - lon) ** 2 + (y - lat) ** 2; if (d < bd) { bd = d; best = [y, x]; } }));
+  });
+  return best;
+}
+[['Ohio Riv', 39.095, -84.45, 'Ohio River'], ['Ohio Riv', 39.1, -84.6, 'Ohio River'], ['Mill Crk', 39.16, -84.49, 'Mill Creek'],
+ ['Little Miami Riv', 39.12, -84.37, 'Little Miami River'], ['Licking Riv', 39.06, -84.505, 'Licking River'], ['Great Miami Riv', 39.16, -84.78, 'Great Miami River']]
+  .forEach(([n, a, b, t]) => { const p = snapTo(n, a, b); if (p) labels.push(lbl(p, t, 'water', 10.75)); });
+[[39.475, -84.4, 'OHIO'], [38.96, -84.43, 'KENTUCKY'], [39.2, -84.88, 'INDIANA']].forEach(([a, b, t]) => labels.push(lbl([a, b], t, 'state', 9.5)));
+[[39.235, -84.63, 'HAMILTON CO.'], [39.42, -84.6, 'BUTLER CO.'], [39.0, -84.55, 'KENTON CO.'], [39.0, -84.38, 'CAMPBELL CO.'], [39.13, -84.2, 'CLERMONT CO.'], [39.43, -84.25, 'WARREN CO.'], [39.0, -84.72, 'BOONE CO.']]
+  .forEach(([a, b, t]) => labels.push(lbl([a, b], t, 'county', 10)));
+function showLabels() { const z = map.getZoom(); labels.forEach(({ m, minZoom }) => z >= minZoom ? m.addTo(map) : m.remove()); }
+map.on('zoomend', showLabels);
+
+const SEQ = [1, 2, 3, 4, 5, 6, 7].map(i => getComputedStyle(document.documentElement).getPropertyValue('--seq-' + i).trim());
+let geoMode = 'tract', metricKey = 'none', selected = null, breaks = [];
+
+function quantileBreaks(vals) {
+  const v = vals.filter(isNum).sort((a, b) => a - b);
+  return [1, 2, 3, 4, 5, 6].map(i => v[Math.floor(i * v.length / 7)]);
+}
+const colorFor = v => !isNum(v) ? '#e6e6e2' : SEQ[breaks.filter(b => v >= b).length];
+const metric = () => M[geoMode].find(m => m.k === metricKey) || M[geoMode][0];
+
+const hover = document.getElementById('hover');
+function showHover(e, html) {
+  hover.innerHTML = html; hover.style.display = 'block';
+  const r = document.getElementById('map').getBoundingClientRect();
+  let x = e.originalEvent.clientX + 16, y = e.originalEvent.clientY + 12;
+  if (x + 310 > r.right) x -= 330;
+  if (y + hover.offsetHeight > window.innerHeight - 8) y = window.innerHeight - hover.offsetHeight - 8;
+  hover.style.left = x + 'px'; hover.style.top = y + 'px';
+}
+const hideHover = () => hover.style.display = 'none';
+
+const tractLayer = L.geoJSON(D.geo.tracts, {
+  style: () => ({ weight: 0.5, color: '#ffffff', fillOpacity: 0.75 }),
+  onEachFeature: (f, l) => {
+    const t = T[f.properties.id]; if (!t) return;
+    l.on('mousemove', e => { if (geoMode === 'tract') showHover(e, hoverTract(t, true)); });
+    l.on('mouseout', hideHover);
+    l.on('click', () => { if (t.sna) openSna(t.sna); });
+  }
+}).addTo(map);
+
+const snaLayer = L.geoJSON(D.geo.sna, {
+  pane: 'snaPane',
+  style: () => ({ weight: 1.2, color: '#555', fill: false, opacity: 0.8 }),
+  onEachFeature: (f, l) => {
+    const s = S[f.properties.SNA_NAME];
+    l.bindTooltip(f.properties.SNA_NAME, { permanent: true, direction: 'center', className: 'sna-label' });
+    l.on('mousemove', e => { if (geoMode === 'sna') showHover(e, hoverSna(s)); });
+    l.on('mouseout', hideHover);
+    l.on('click', () => openSna(s.name));
+  }
+}).addTo(map);
+function snaLabels() {
+  const show = document.getElementById('showSna').checked && map.getZoom() >= 12.5;
+  snaLayer.eachLayer(l => show ? l.openTooltip() : l.closeTooltip());
+}
+map.on('zoomend', snaLabels);
+
+const cmhaLayer = L.geoJSON(D.geo.cmha, {
+  pane: 'cmhaPane',
+  style: () => ({ weight: 0.6, color: '#3d2a9a', fillColor: getComputedStyle(document.documentElement).getPropertyValue('--cmha'), fillOpacity: 0.85 }),
+  onEachFeature: (f, l) => {
+    const p = f.properties;
+    l.on('mousemove', e => showHover(e, `<h3>Public housing parcel</h3><div class="muted">${p.addr || 'no address'}</div>
+      <div class="kv"><span>Owner</span><span>${(p.owner || '–').replace('CINCINNATI METROPOLITAN HOUSING AUTHORITY', 'CMHA')}</span>
+      <span>Market value</span><span>${fMoney(p.val)}</span><span>Deeded acres</span><span>${fDec(p.acres, 2)}</span>
+      <span>Tax district</span><span>${jurisdiction(p.dist) || '–'}</span><span>Parcel</span><span>${p.pid || '–'}</span></div>`));
+    l.on('mouseout', hideHover);
+  }
+});
+if (document.getElementById('showCmha').checked) cmhaLayer.addTo(map);
+
+const nbrLayer = L.layerGroup().addTo(map);
+const clearCtl = L.control({ position: 'topright' });
+clearCtl.onAdd = () => { const d = L.DomUtil.create('div', 'legend'); d.style.display = 'none'; d.id = 'clearCtl';
+  d.innerHTML = '<b>Comparison view</b><div class="small muted">Blue = the 10 nearest tracts</div><button class="btn small" style="margin-top:6px">Clear selection (Esc)</button>';
+  d.querySelector('button').onclick = clearSelection; L.DomEvent.disableClickPropagation(d); return d; };
+clearCtl.addTo(map);
+function focusMode(on) {
+  document.getElementById('clearCtl').style.display = on ? 'block' : 'none';
+  document.getElementById('map').classList.toggle('focus', on);
+}
+function clearSelection() {
+  selected = null; nbrLayer.clearLayers(); focusMode(false); restyleCands(); intro();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && selected) clearSelection(); });
+const candIds = Object.keys(T).filter(id => T[id].selected);
+const candLayers = {};
+L.geoJSON({ type: 'FeatureCollection', features: D.geo.tracts.features.filter(f => T[f.properties.id] && T[f.properties.id].selected) }, {
+  pane: 'candPane',
+  style: f => candStyle(f.properties.id),
+  onEachFeature: (f, l) => {
+    const id = f.properties.id; candLayers[id] = l;
+    l.on('mousemove', e => { showHover(e, hoverTract(T[id])); highlightRow(id, true); });
+    l.on('mouseout', () => { hideHover(); highlightRow(id, false); });
+    l.on('click', () => openTract(id));
+  }
+}).addTo(map);
+function candStyle(id) {
+  const sel = id === selected, st = starred(id), hidden = document.getElementById('cityOnly').checked && !inCity(T[id]);
+  if (hidden) return { stroke: false, fill: false };
+  if (selected && !sel) return { stroke: true, fill: true, color: '#c2551f', weight: 1, opacity: 0.35, fillColor: '#f47230', fillOpacity: 0.12, dashArray: null };
+  return { stroke: true, fill: true, color: sel ? '#7a2e0c' : '#c2551f', weight: sel ? 3.5 : st ? 2.5 : 1.2, opacity: 1,
+    fillColor: '#f47230', fillOpacity: sel ? 0.75 : st ? 0.6 : 0.4, dashArray: null };
+}
+// shortlist name labels on the map
+const candLabels = L.layerGroup().addTo(map);
+function drawCandLabels() {
+  candLabels.clearLayers();
+  candIds.filter(id => starred(id) || id === selected).forEach(id => {
+    const t = T[id];
+    if (document.getElementById('cityOnly').checked && !inCity(t)) return;
+    L.marker([t.lat, t.lon], { pane: 'labelPane', interactive: false, icon: L.divIcon({ className: 'maplbl cand',
+      html: `<span class="in">${starred(id) ? '★ ' : ''}${tName(id)}</span>`, iconSize: [0, 0] }) }).addTo(candLabels);
+  });
+}
+const restyleCands = () => { candIds.forEach(id => candLayers[id] && candLayers[id].setStyle(candStyle(id))); drawCandLabels(); };
+
+function hoverTract(t, brief, nbrOf) {
+  const p = t.parcels || {};
+  const head = `<h3>${t.selected ? (starred(t.id) ? '★ ' : '') + tName(t.id) : place(t)}</h3>
+    <div class="muted small">Tract ${tractNo(t.id)} · ${t.sna ? 'City of Cincinnati' : (jurisdiction(p.tax_district) || t.city) + ', ' + t.state}${t.selected ? ' · <b style="color:#c2551f">HOPE VI candidate</b>' : ''}</div>`;
+  if (brief && !t.selected) return head + `<div class="kv">${metric().k === 'none' ? '' : `<span>${metric().label}</span><span>${metric().fmt(metric().get(t))}</span>`}
+    <span>Upward mobility</span><span>${fRank(t.mobility)}</span><span>Poverty</span><span>${fPct(t.poverty)}</span></div>`;
+  return head + `<div class="kv">
+    <span>Opportunity gap</span><span><b>${fRank(t.gap)}</b> pts</span>
+    <span>Upward mobility (p25)</span><span>${fRank(t.mobility)}</span>
+    <span>Avg. adult rank, 10 nearest</span><span>${fRank(t.nbr_income)}</span>
+    <span>Population / children</span><span>${fNum(t.pop)} / ${fNum(t.kids)}</span>
+    <span>Poverty 2010 → 2020</span><span>${fPct(t.poverty_2010)} → ${fPct(t.poverty)}</span>
+    <span>Median HH income</span><span>${fMoney(t.income)}</span>
+    <span>Median rent</span><span>${fMoney(t.rent)}</span>
+    <span>Share Black</span><span>${fPct(t.share_black)}</span>
+    ${p.parcels ? `<span>Median single-family value</span><span>${fMoney(p.median_sf_value)}</span>
+    <span>Owner-occupied (1–3 fam.)</span><span>${fPct(p.owner_occ_share)}</span>
+    <span>CMHA parcels</span><span>${fNum(p.cmha_parcels)}</span>` : ''}
+    ${isNum(t.violent_12m) ? `<span>Violent crimes / 1k (12 mo)</span><span>${fDec(per1k(t.violent_12m, t.pop))}</span>` : ''}
+  </div>${nbrOf ? `<div class="small" style="margin-top:6px;color:#0e3d7e"><b>Comparison tract</b> for ${tName(nbrOf)}: mobility ${fRank(t.mobility)} vs ${fRank(T[nbrOf].mobility)}${isNum(t.mobility) && isNum(T[nbrOf].mobility) ? ` (${t.mobility >= T[nbrOf].mobility ? '+' : ''}${fRank(t.mobility - T[nbrOf].mobility)})` : ''}</div>` : ''}
+  ${t.selected ? '<div class="muted small" style="margin-top:6px">Click for full report</div>' : ''}`;
+}
+function hoverSna(s) {
+  const m = metric();
+  return `<h3>${s.name}</h3><div class="muted small">Cincinnati neighborhood (SNA)${s.candidates.length ? ` · <b style="color:#c2551f">${s.candidates.length} candidate tract${s.candidates.length > 1 ? 's' : ''}</b>` : ''}</div>
+  <div class="kv">${m.k === 'none' ? '' : `<span>${m.label}</span><span><b>${m.fmt(m.get(s))}</b></span>`}
+  <span>Population / children</span><span>${fNum(s.pop)} / ${fNum(s.kids)}</span>
+  <span>Poverty</span><span>${fPct(s.poverty)}</span><span>Upward mobility</span><span>${fRank(s.mobility)}</span>
+  <span>Median single-family value</span><span>${fMoney(P(s).median_sf_value)}</span>
+  <span>Owner-occupied (1–3 fam.)</span><span>${fPct(P(s).owner_occ_share)}</span>
+  <span>Violent crimes / 1k</span><span>${fDec(per1k(s.open.violent_12m, s.pop))}</span></div>
+  <div class="muted small" style="margin-top:6px">Click for neighborhood report</div>`;
+}
+
+const legend = L.control({ position: 'bottomleft' });
+legend.onAdd = () => { const d = L.DomUtil.create('div', 'legend'); d.id = 'legend'; return d; };
+legend.addTo(map);
+
+function recolor() {
+  const m = metric();
+  if (m.k === 'none') { breaks = []; }
+  else if (geoMode === 'tract') {
+    breaks = quantileBreaks(Object.values(T).map(m.get));
+    tractLayer.eachLayer(l => { const t = T[l.feature.properties.id]; l.setStyle({ fillColor: colorFor(t && m.get(t)), fillOpacity: 0.75, weight: 0.5 }); });
+    snaLayer.setStyle({ fill: false, weight: 1.2, color: '#555', opacity: document.getElementById('showSna').checked ? 0.8 : 0 });
+  } else {
+    breaks = quantileBreaks(Object.values(S).map(m.get));
+    tractLayer.eachLayer(l => l.setStyle({ fillOpacity: 0.12, fillColor: '#bbb', weight: 0.3 }));
+    snaLayer.eachLayer(l => { const s = S[l.feature.properties.SNA_NAME];
+      l.setStyle({ fill: true, fillColor: colorFor(m.get(s)), fillOpacity: 0.8, weight: 1.2, color: '#fff', opacity: 1 }); });
+  }
+  if (m.k === 'none') {
+    tractLayer.setStyle({ fillOpacity: 0, color: '#d8d6ce', weight: geoMode === 'tract' ? 0.6 : 0 });
+    snaLayer.setStyle({ fill: geoMode === 'sna', fillOpacity: 0, color: '#a9a69d', weight: 0.9, opacity: document.getElementById('showSna').checked ? 1 : 0 });
+  }
+  const lo = breaks[0], hi = breaks[breaks.length - 1];
+  document.getElementById('legend').innerHTML = (m.k === 'none' ? `<b>HOPE VI candidates</b><div class="muted small">Pick a measure in “Color by” to shade the map</div>` :
+    `<b>${m.label}</b><div class="muted small">${geoMode === 'tract' ? 'Census tracts' : 'Cincinnati neighborhoods'}, 7 quantile bins</div>
+    <div class="ramp">${SEQ.map(c => `<span style="background:${c}"></span>`).join('')}</div>
+    <div class="ends"><span>&lt; ${m.fmt(lo)}</span><span>≥ ${m.fmt(hi)}</span></div>`) + `
+    <div style="margin-top:6px"><span class="sw" style="background:#f47230;opacity:.75;border:1.5px solid #c2551f"></span>HOPE VI candidate tract (★ labeled = shortlist)</div>
+    <div><span class="sw" style="background:rgba(51,140,237,.32);border:2px solid #0e3d7e"></span>10 nearest tracts of selected candidate</div>
+    <div><span class="sw" style="background:#6a4ce2"></span>Public housing parcel (on by default; toggle above)</div>
+    <div style="margin-top:6px"><span class="sw" style="border-top:2.4px solid #191919;height:0"></span>City of Cincinnati limits</div>
+    <div><span class="sw" style="border-top:1.5px dashed #8a877f;height:0"></span>County line · <span class="sw" style="border-top:2px dashed #5e5b54;height:0;margin-left:4px"></span>State line</div>
+    <div><span class="sw" style="background:#a9cbe8"></span>Water · <span class="sw" style="border-top:2px solid #b9b6ac;height:0;margin-left:4px"></span>Interstate</div>`;
+  snaLabels();
+}
+
+function fillMetricSelect() {
+  const sel = document.getElementById('metric');
+  sel.innerHTML = M[geoMode].map(m => `<option value="${m.k}">${m.label}</option>`).join('');
+  if (!M[geoMode].some(m => m.k === metricKey)) metricKey = M[geoMode][0].k;
+  sel.value = metricKey;
+}
+
+// ---------- panels ----------
+const tabs = document.querySelectorAll('.tabs button');
+function tab(t) { tabs.forEach(b => b.classList.toggle('on', b.dataset.t === t)); document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + t)); }
+tabs.forEach(b => b.onclick = () => tab(b.dataset.t));
+
+function sortable(container, cols, rows, onClick, onHover, initial) {
+  let sortK = initial[0], dir = initial[1];
+  function draw() {
+    const rs = rows().slice().sort((a, b) => {
+      const c = cols.find(c => c.k === sortK), va = c.sv ? c.sv(a) : c.v(a), vb = c.sv ? c.sv(b) : c.v(b);
+      if (!isNum(va) && typeof va !== 'string') return 1; if (!isNum(vb) && typeof vb !== 'string') return -1;
+      return (va > vb ? 1 : va < vb ? -1 : 0) * dir;
+    });
+    container.querySelector('tbody').innerHTML = rs.map(r => `<tr class="row" data-id="${r.id || r.name}">${cols.map(c => `<td class="${c.l ? 'l' : ''}">${c.f ? c.f(c.v(r), r) : c.v(r)}</td>`).join('')}</tr>`).join('');
+    container.querySelectorAll('tr.row').forEach(tr => {
+      tr.onclick = () => onClick(tr.dataset.id);
+      if (onHover) { tr.onmouseenter = () => onHover(tr.dataset.id, true); tr.onmouseleave = () => onHover(tr.dataset.id, false); }
+    });
+  }
+  container.querySelector('thead').innerHTML = '<tr>' + cols.map(c => `<th class="${c.l ? 'l' : ''}" data-k="${c.k}" title="${c.title || ''}">${c.h}</th>`).join('') + '</tr>';
+  container.querySelectorAll('th').forEach(th => th.onclick = () => { if (sortK === th.dataset.k) dir = -dir; else { sortK = th.dataset.k; dir = -1; } draw(); });
+  draw();
+  return draw;
+}
+
+let drawCands;
+function buildCands() {
+  const el = document.getElementById('pane-cands');
+  el.innerHTML = `<p class="muted small" style="margin-top:0">All ${candIds.length} candidate tracts in the Cincinnati metro (Ohio and Kentucky). Hover a row to find it on the map; click for its report; click a column to sort. ★ marks the shortlist.</p><table><thead></thead><tbody></tbody></table>`;
+  drawCands = sortable(el, [
+    { k: 'star', h: '★', v: t => starred(t.id) ? '★' : '', sv: t => starred(t.id) ? 1 : 0, f: v => `<span class="star">${v}</span>` },
+    { k: 'name', h: 'Area', l: 1, v: t => tName(t.id), f: (v, t) => `${v}<div class="muted small">tract ${tractNo(t.id)}${inCity(t) ? '' : ' · outside city'}</div>` },
+    { k: 'gap', h: 'Gap', title: 'Opportunity gap (pctile points)', v: t => t.gap, f: fRank },
+    { k: 'mob', h: 'Mobility', title: 'Upward mobility at p25', v: t => t.mobility, f: fRank },
+    { k: 'kids', h: 'Kids', v: t => t.kids, f: fNum },
+    { k: 'pov', h: 'Poverty', v: t => t.poverty, f: v => fPct(v) },
+    { k: 'dpov', h: 'Δ pov.', title: 'Change in poverty rate since 2010–14 (pct points)', v: t => isNum(t.poverty) && isNum(t.poverty_2010) ? t.poverty - t.poverty_2010 : null, f: v => isNum(v) ? (v > 0 ? '+' : '') + Math.round(v * 100) : '–' },
+    { k: 'viol', h: 'Viol./1k', title: 'Violent crimes per 1,000 residents, last 12 months (City of Cincinnati only)', v: t => per1k(t.violent_12m, t.pop), f: v => fDec(v) },
+  ], () => candIds.map(id => T[id]).filter(t => !document.getElementById('cityOnly').checked || inCity(t)),
+  openTract, (id, on) => { const l = candLayers[id]; if (l) l.setStyle(on ? { weight: 5, fillOpacity: 0.3 } : candStyle(id)); }, ['star', -1]);
+}
+function highlightRow(id, on) { document.querySelectorAll(`#pane-cands tr[data-id="${id}"]`).forEach(r => r.classList.toggle('hl', on)); }
+
+function buildNbhd() {
+  const el = document.getElementById('pane-nbhd');
+  el.innerHTML = `<p class="muted small" style="margin-top:0">All 50 Cincinnati neighborhoods (Statistical Neighborhood Approximations, 2020). Census figures are population-weighted tract averages; housing and tax figures come from Hamilton County Auditor parcels. Click a row for the neighborhood report.</p><table><thead></thead><tbody></tbody></table>`;
+  sortable(el, [
+    { k: 'name', h: 'Neighborhood', l: 1, v: s => s.name, f: (v, s) => v + (s.candidates.length ? ` <span class="star" title="contains candidate tract">●</span>` : '') },
+    { k: 'pop', h: 'Pop.', v: s => s.pop, f: fNum },
+    { k: 'pov', h: 'Poverty', v: s => s.poverty, f: v => fPct(v) },
+    { k: 'mob', h: 'Mobility', v: s => s.mobility, f: fRank },
+    { k: 'sfv', h: 'Med. SF value', v: s => P(s).median_sf_value, f: fMoney },
+    { k: 'own', h: 'Owner occ.', v: s => P(s).owner_occ_share, f: v => fPct(v) },
+    { k: 'viol', h: 'Viol./1k', v: s => per1k(s.open.violent_12m, s.pop), f: v => fDec(v) },
+    { k: 'cmha', h: 'CMHA', title: 'Housing authority parcels', v: s => P(s).cmha_parcels || 0, f: fNum },
+  ], () => Object.values(S), openSna, null, ['pov', -1]);
+}
+
+// ---------- reports ----------
+function metricRow(label, v, cityV, fmt, max, note) {
+  const w = isNum(v) && max ? Math.min(100, v / max * 100) : 0, cw = isNum(cityV) && max ? Math.min(100, cityV / max * 100) : null;
+  return `<div class="metric"><span>${label}${note ? `<div class="muted small">${note}</div>` : ''}</span><span class="v">${fmt(v)}</span><span class="c">${fmt(cityV)}</span>
+    <span class="bar"><i style="width:${w}%"></i>${cw !== null ? `<b style="left:${cw}%"></b>` : ''}</span></div>`;
+}
+const metricHead = (a = 'This area', b = 'City') => `<div class="metric head"><span></span><span class="v">${a}</span><span class="c">${b}</span><span class="small">bar = value · line = ${b.toLowerCase()}</span></div>`;
+const maxOf = f => Math.max(...Object.values(S).map(f).filter(isNum));
+
+function housingBlock(o) {
+  const p = P(o), cp = C.parcels;
+  if (!p.parcels) return `<p class="muted">No Hamilton County parcel data for this area (parcel data covers Hamilton County only).</p>`;
+  const acres = o.acres || (o.land_area ? o.land_area * 640 : null);
+  return metricHead() +
+    metricRow('Median single-family market value', p.median_sf_value, cp.median_sf_value, fMoney, maxOf(s => P(s).median_sf_value)) +
+    metricRow('Median home sale price, 2023+', p.median_sale_2023plus, cp.median_sale_2023plus, fMoney, maxOf(s => P(s).median_sale_2023plus), `${fNum(p.recent_sales_n)} sales of 1–3 family homes`) +
+    metricRow('Owner-occupied share, 1–3 family homes', p.owner_occ_share, cp.owner_occ_share, fPct, 1, 'Owner-occupancy tax credit flag') +
+    metricRow('Parcels tax-delinquent', sharePar(o, 'parcels_delinquent'), sharePar(C, 'parcels_delinquent'), v => fPct(v, 1), 0.3, `${fBig(p.delinquent_taxes)} owed`) +
+    metricRow('Vacant residential lots', sharePar(o, 'vacant_res_land'), sharePar(C, 'vacant_res_land'), v => fPct(v, 1), 0.4, `${fNum(p.vacant_res_land)} lots`) +
+    metricRow('Property taxes billed per acre', acres ? p.annual_taxes / acres : null, null, fMoney, null, `${fBig(p.annual_taxes)} a year on ${fBig(p.market_value)} market value`) +
+    `<div class="kv small" style="margin-top:8px">
+      <span>Parcels</span><span>${fNum(p.parcels)}</span>
+      <span>1–3 family homes / condos / apartment buildings</span><span>${fNum(p.res_1to3_family)} / ${fNum(p.condo_parcels)} / ${fNum(p.apartment_parcels)}</span>
+      <span>Tax-exempt parcels</span><span>${fNum(p.exempt_parcels)}</span>
+      <span>Housing authority parcels (class 645)</span><span>${fNum(p.cmha_parcels)} (${fBig(p.cmha_value)})</span>
+      <span>Rental-registered 1–3 family homes</span><span>${fNum(p.rental_registered_1to3)}</span>
+      <span>Parcels in foreclosure</span><span>${fNum(p.parcels_foreclosure)}</span>
+      <span>Main tax district</span><span>${p.tax_district || '–'}</span>
+    </div>`;
+}
+
+function notesBlock(kind, key) {
+  const fileNote = kind === 'tract' ? (N.tracts[key] || {}).notes : (N.sna[key] || {}).notes;
+  const mine = local[kind][key] || '';
+  return `<h4>Notes</h4>${fileNote ? `<div class="notes">${fileNote}</div>` : '<div class="muted small">No notes in data/notes.js yet.</div>'}
+    <div class="muted small" style="margin:8px 0 4px">Your notes (saved in this browser; use “Export notes” on the Sources tab to hand them back)</div>
+    <textarea data-kind="${kind}" data-key="${key}" placeholder="Add a note…">${mine}</textarea>`;
+}
+function wireNotes(el) {
+  el.querySelectorAll('textarea').forEach(ta => ta.oninput = () => { local[ta.dataset.kind][ta.dataset.key] = ta.value; saveLocal(); });
+}
+
+function openTract(id) {
+  const t = T[id]; selected = id; restyleCands();
+  nbrLayer.clearLayers();
+  const nbrShapes = [];
+  (t.neighbors || []).forEach(n => {
+    const f = D.geo.tracts.features.find(f => f.properties.id === n), nt = T[n];
+    if (!f) return;
+    const shape = L.geoJSON(f, { pane: 'nbrPane',
+      style: { color: '#0e3d7e', weight: 2, fillColor: '#338ced', fillOpacity: 0.32 } }).addTo(nbrLayer);
+    shape.on('mousemove', e => { showHover(e, hoverTract(nt, false, id)); shape.setStyle({ fillOpacity: 0.5, weight: 3 }); });
+    shape.on('mouseout', () => { hideHover(); shape.setStyle({ fillOpacity: 0.32, weight: 2 }); });
+    shape.on('click', () => { if (nt.selected) openTract(n); });
+    nbrShapes.push(shape);
+  });
+  focusMode(true);
+
+  const ranked = candIds.map(i => T[i]).sort((a, b) => b.gap - a.gap), gapRank = ranked.findIndex(r => r.id === id) + 1;
+  const cityRanked = ranked.filter(inCity), cityRank = cityRanked.findIndex(r => r.id === id) + 1;
+  const nbrs = (t.neighbors || []).map(n => T[n]);
+  const nbrMob = nbrs.length ? nbrs.reduce((a, b) => a + (b.mobility || 0), 0) / nbrs.filter(n => isNum(n.mobility)).length : null;
+  const take = [];
+  take.push(`Low-income children who grew up here reach the <b>${fRank(t.mobility)}</b>th income percentile as adults; children from the 10 nearest tracts average the <b>${fRank(t.nbr_income)}</b>th. The <b>${fRank(t.gap)}-point</b> gap ranks <b>#${gapRank}</b> of ${ranked.length} metro candidates${cityRank ? ` and #${cityRank} of ${cityRanked.length} inside the city` : ''}.`);
+  if (isNum(t.poverty_2010)) { const d = t.poverty - t.poverty_2010; take.push(`Poverty ${Math.abs(d) < 0.03 ? 'is roughly unchanged' : d > 0 ? 'has <b>risen</b>' : 'has <b>fallen</b>'} since 2010–14 (${fPct(t.poverty_2010)} → ${fPct(t.poverty)}).`); }
+  if (t.kids) take.push(`${fNum(t.kids)} children live here (${fPct(t.share_kids)} of residents), ${t.kids > 1000 ? 'among the larger child populations of the candidates' : 'a smaller child population than many candidates'}.`);
+  const p = t.parcels || {};
+  if (p.cmha_parcels) take.push(`The tract contains <b>${p.cmha_parcels}</b> housing-authority parcels (${fBig(p.cmha_value)} market value): existing public housing that could be redeveloped, as in HOPE VI.`);
+  else if (p.parcels) take.push(`No housing-authority parcels: this would likely be a new development rather than a redevelopment.`);
+  if (!inCity(t)) take.push(`Outside Cincinnati city limits (${jurisdiction(p.tax_district) || t.city}, ${t.state}): a City of Cincinnati bond would be funding a project in another jurisdiction.`);
+  if (isNum(t.violent_12m) && t.pop) { const r = per1k(t.violent_12m, t.pop), cr = per1k(C.open.violent_12m, C.pop); take.push(`${t.violent_12m} violent crimes reported in the last 12 months: ${fDec(r)} per 1,000 residents vs ${fDec(cr)} citywide.`); }
+
+  const el = document.getElementById('pane-report');
+  el.innerHTML = `<div class="report">
+    <div class="muted small">HOPE VI candidate tract ${tractNo(id)} · ${id}</div>
+    <h2>${starred(id) ? '<span class="star">★</span> ' : ''}${tName(id)}</h2>
+    <div class="badges"><span class="badge cand">Candidate</span><span class="badge">${inCity(t) ? 'City of Cincinnati · ' + t.sna : 'Outside city · ' + (jurisdiction(p.tax_district) || t.city) + ', ' + t.state}</span>
+      <button class="btn small" id="starBtn">${starred(id) ? 'Remove from shortlist' : 'Add to shortlist'}</button></div>
+    <h4>Key takeaways</h4><ul class="take">${take.map(x => `<li>${x}</li>`).join('')}</ul>
+    <h4>Opportunity (Opportunity Atlas, via the paper)</h4>
+    ${metricHead('Tract', 'City')}
+    ${metricRow('Upward mobility (p25 income rank)', t.mobility, C.mobility, fRank, 0.6)}
+    ${metricRow('Avg. adult income rank, 10 nearest tracts', t.nbr_income, null, fRank, 0.6)}
+    ${metricRow('Opportunity gap', t.gap, null, fRank, 0.3)}
+    <h4>People (ACS 2019–23 vs 2010–14)</h4>
+    ${metricHead('Tract', 'City')}
+    ${metricRow('Poverty rate', t.poverty, C.poverty, fPct, 0.8, `2010–14: ${fPct(t.poverty_2010)}`)}
+    ${metricRow('Median household income', t.income, C.income, fMoney, 120000, `2010–14: ${fMoney(t.income_2010)} (2023 $)`)}
+    ${metricRow('Median rent', t.rent, C.rent, fMoney, 2000)}
+    ${metricRow('Share Black', t.share_black, C.share_black, fPct, 1)}
+    <div class="kv small" style="margin-top:8px"><span>Population</span><span>${fNum(t.pop)} (2010–14: ${fNum(t.pop_2010)})</span><span>Children</span><span>${fNum(t.kids)}</span><span>Land area</span><span>${fDec(t.land_area, 2)} sq mi</span></div>
+    <h4>Housing, property tax, and public housing (Hamilton County Auditor)</h4>
+    ${housingBlock(t)}
+    <h4>The 10 nearest tracts (the paper's comparison set)</h4>
+    <table><thead><tr><th class="l">Tract</th><th class="l">Area</th><th>Mobility</th><th>Poverty</th><th>Income</th></tr></thead><tbody>
+    ${nbrs.map(n => `<tr><td class="l">${tractNo(n.id)}</td><td class="l">${place(n)}${n.selected ? ' <span class="star">●</span>' : ''}</td><td>${fRank(n.mobility)}</td><td>${fPct(n.poverty)}</td><td>${fMoney(n.income)}</td></tr>`).join('')}
+    </tbody></table>
+    <div class="muted small" style="margin-top:4px">Nearest by centroid distance within 5 miles. ● = also a candidate. Average mobility of these tracts: ${fRank(nbrMob)}.</div>
+    ${t.sna ? `<p><a href="#" id="toSna">Open the ${t.sna} neighborhood report →</a></p>` : ''}
+    ${notesBlock('tract', id)}
+  </div>`;
+  el.querySelector('#starBtn').onclick = () => { local.star[id] = !starred(id); saveLocal(); restyleCands(); drawCands(); openTract(id); };
+  const ts = el.querySelector('#toSna'); if (ts) ts.onclick = e => { e.preventDefault(); openSna(t.sna); };
+  wireNotes(el); tab('report'); el.scrollTop = 0;
+}
+
+function openSna(name) {
+  const s = S[name], p = P(s), o = s.open;
+  const rank = (f, desc = true) => { const vs = Object.values(S).filter(x => isNum(f(x))).sort((a, b) => desc ? f(b) - f(a) : f(a) - f(b)); return vs.findIndex(x => x.name === name) + 1; };
+  const take = [];
+  take.push(`${fNum(s.pop)} residents, ${fNum(s.kids)} of them children. Poverty is ${fPct(s.poverty)} (#${rank(x => x.poverty)} highest of 50 neighborhoods; city ${fPct(C.poverty)}), ${isNum(s.poverty_2010) ? (s.poverty > s.poverty_2010 + 0.02 ? 'up' : s.poverty < s.poverty_2010 - 0.02 ? 'down' : 'about flat') + ` from ${fPct(s.poverty_2010)} in 2010–14` : ''}.`);
+  if (isNum(s.mobility)) take.push(`Upward mobility for low-income children is ${fRank(s.mobility)} (city ${fRank(C.mobility)}); #${rank(x => x.mobility, false)} lowest of 50.`);
+  if (p.median_sf_value) take.push(`The median single-family home is valued at ${fMoney(p.median_sf_value)}, ${Math.round(p.median_sf_value / C.parcels.median_sf_value * 100)}% of the city median; ${fPct(p.owner_occ_share)} of 1–3 family homes are owner-occupied (city ${fPct(C.parcels.owner_occ_share)}).`);
+  const dq = sharePar(s, 'parcels_delinquent'), vq = sharePar(s, 'vacant_res_land');
+  if (isNum(dq)) take.push(`${fPct(dq, 1)} of parcels are tax-delinquent (city ${fPct(sharePar(C, 'parcels_delinquent'), 1)}) and ${fPct(vq, 1)} are vacant residential lots (city ${fPct(sharePar(C, 'vacant_res_land'), 1)}), ${vq > 0.15 ? 'which leaves land available for new building' : 'so land is relatively built out'}.`);
+  if (isNum(o.violent_12m)) take.push(`${fNum(o.violent_12m)} violent crimes in the last 12 months: ${fDec(per1k(o.violent_12m, s.pop))} per 1,000 residents (city ${fDec(per1k(C.open.violent_12m, C.pop))}).`);
+  take.push(`${fNum(o.abatements_2020plus || 0)} residential tax abatements since 2020 (${fNum(o.abatements_new_2020plus || 0)} new construction): ${(o.abatements_2020plus || 0) > 40 ? 'strong' : (o.abatements_2020plus || 0) > 10 ? 'some' : 'little'} private reinvestment.`);
+  if (p.cmha_parcels) take.push(`${fNum(p.cmha_parcels)} housing-authority parcels (${fBig(p.cmha_value)}).`);
+  if (s.candidates.length) take.push(`Contains HOPE VI candidate tract${s.candidates.length > 1 ? 's' : ''}: ${s.candidates.map(id => `<a href="#" data-t="${id}">${tractNo(id)}${starred(id) ? ' ★' : ''}</a>`).join(', ')}.`);
+
+  const el = document.getElementById('pane-report');
+  el.innerHTML = `<div class="report">
+    <div class="muted small">Cincinnati neighborhood (SNA #${s.number}) · ${fNum(s.acres)} acres · ${s.tracts.length} census tracts</div>
+    <h2>${name}</h2>
+    <div class="badges">${s.candidates.length ? `<span class="badge cand">${s.candidates.length} candidate tract${s.candidates.length > 1 ? 's' : ''}</span>` : '<span class="badge">No candidate tracts</span>'}${p.cmha_parcels ? '<span class="badge">Public housing present</span>' : ''}</div>
+    <h4>Key takeaways</h4><ul class="take">${take.map(x => `<li>${x}</li>`).join('')}</ul>
+    <h4>People and opportunity</h4>
+    ${metricHead()}
+    ${metricRow('Poverty rate', s.poverty, C.poverty, fPct, 0.8, `2010–14: ${fPct(s.poverty_2010)}`)}
+    ${metricRow('Upward mobility (p25 income rank)', s.mobility, C.mobility, fRank, 0.6)}
+    ${metricRow('Median household income (approx.)', s.income, C.income, fMoney, maxOf(x => x.income))}
+    ${metricRow('Median rent (approx.)', s.rent, C.rent, fMoney, maxOf(x => x.rent))}
+    ${metricRow('Share Black', s.share_black, C.share_black, fPct, 1)}
+    <h4>Housing and property tax</h4>
+    ${housingBlock(s)}
+    <h4>Safety and investment (City open data, last 12 months)</h4>
+    ${metricHead()}
+    ${metricRow('Violent crimes per 1,000 residents', per1k(o.violent_12m, s.pop), per1k(C.open.violent_12m, C.pop), v => fDec(v), maxOf(x => per1k(x.open.violent_12m, x.pop)), `${fNum(o.violent_12m)} incidents`)}
+    ${metricRow('Property crimes per 1,000 residents', per1k(o.property_12m, s.pop), per1k(C.open.property_12m, C.pop), v => fDec(v), maxOf(x => per1k(x.open.property_12m, x.pop)), `${fNum(o.property_12m)} incidents`)}
+    ${metricRow('Residential tax abatements since 2020', o.abatements_2020plus || 0, null, fNum, maxOf(x => x.open.abatements_2020plus || 0), `${fNum(o.abatements_new_2020plus || 0)} new construction`)}
+    ${metricRow('Open vacant / foreclosed registrations', o.vacant_open || 0, null, fNum, maxOf(x => x.open.vacant_open || 0))}
+    <h4>Census tracts in this neighborhood</h4>
+    <table><thead><tr><th class="l">Tract</th><th>Mobility</th><th>Gap</th><th>Poverty</th><th>Kids</th></tr></thead><tbody>
+    ${s.tracts.map(i => T[i]).sort((a, b) => (b.gap || 0) - (a.gap || 0)).map(t => `<tr class="${t.selected ? 'row' : ''}" data-id="${t.id}"><td class="l">${tractNo(t.id)}${t.selected ? ' <span class="star">● candidate</span>' : ''}</td><td>${fRank(t.mobility)}</td><td>${fRank(t.gap)}</td><td>${fPct(t.poverty)}</td><td>${fNum(t.kids)}</td></tr>`).join('')}
+    </tbody></table>
+    ${notesBlock('sna', name)}
+  </div>`;
+  el.querySelectorAll('a[data-t], tr.row[data-id]').forEach(a => a.onclick = e => { e.preventDefault(); openTract(a.dataset.t || a.dataset.id); });
+  wireNotes(el); tab('report'); el.scrollTop = 0;
+}
+
+function intro() {
+  const short = candIds.filter(starred).map(id => T[id]).sort((a, b) => b.gap - a.gap);
+  const el = document.getElementById('pane-report');
+  el.innerHTML = `<div class="report intro">
+    <h2>How to use this</h2>
+    <p><b>Hover</b> an orange-outlined candidate tract to see its metrics. <b>Click</b> it for a full report and to draw its 10 nearest tracts, the comparison set behind the paper's opportunity gap. Switch the map to <b>Neighborhoods</b> to color Cincinnati's 50 neighborhoods by housing, tax, and crime measures, and click any neighborhood for its profile.</p>
+    <p class="muted small">The paper picks <b>residential, disadvantaged</b> tracts (poverty and income worse than the metro median, mobility in the metro's bottom quarter) in the 100 largest metros, then keeps those with the largest <b>opportunity gap</b>: how far the adult incomes of children from the 10 nearest tracts exceed the outcomes of low-income children from the tract. Big gaps mark places where connecting to nearby opportunity could pay off most.</p>
+    <h4>Shortlist</h4>
+    <table><thead><tr><th class="l">Area</th><th>Gap</th><th>Mobility</th><th>Kids</th><th>Poverty</th><th>CMHA parcels</th></tr></thead><tbody>
+    ${short.map(t => `<tr class="row" data-id="${t.id}"><td class="l"><span class="star">★</span> ${tName(t.id)}<div class="muted small">tract ${tractNo(t.id)}${inCity(t) ? '' : ' · outside city'}</div></td><td>${fRank(t.gap)}</td><td>${fRank(t.mobility)}</td><td>${fNum(t.kids)}</td><td>${fPct(t.poverty)}</td><td>${t.parcels ? fNum(t.parcels.cmha_parcels) : '–'}</td></tr>`).join('')}
+    </tbody></table>
+    <h4>City of Cincinnati at a glance</h4>
+    <div class="kv"><span>Population (tracts in city)</span><span>${fNum(C.pop)}</span><span>Children</span><span>${fNum(C.kids)}</span>
+    <span>Poverty rate</span><span>${fPct(C.poverty)}</span><span>Upward mobility (p25)</span><span>${fRank(C.mobility)}</span>
+    <span>Median single-family market value</span><span>${fMoney(C.parcels.median_sf_value)}</span><span>Median home sale, 2023+</span><span>${fMoney(C.parcels.median_sale_2023plus)}</span>
+    <span>Owner-occupied (1–3 family)</span><span>${fPct(C.parcels.owner_occ_share)}</span>
+    <span>Total market value (city tax district)</span><span>${fBig(C.parcels.market_value)}</span><span>Property taxes billed a year</span><span>${fBig(C.parcels.annual_taxes)}</span>
+    <span>Housing authority parcels</span><span>${fNum(C.parcels.cmha_parcels)}</span>
+    <span>Violent crimes, last 12 months</span><span>${fNum(C.open.violent_12m)}</span></div>
+  </div>`;
+  el.querySelectorAll('tr.row').forEach(r => r.onclick = () => openTract(r.dataset.id));
+  tab('report');
+}
+
+function sources() {
+  document.getElementById('pane-src').innerHTML = `<div class="report">
+  <h4>Data sources</h4><ul class="take small">
+  <li><b>Candidate tracts and tract indicators</b>: Chetty, Diamond, Foster, Katz, Porter, Staiger and Tach (2026), <i>Creating High-Opportunity Neighborhoods: Evidence from the HOPE VI Program</i>, replication files <code>HOPEVI_All_Candidate_Neighborhoods.csv</code> (upward mobility and opportunity gap from the Opportunity Atlas; demographics from ACS 2019–23 and 2010–14).</li>
+  <li><b>Neighborhood boundaries</b>: City of Cincinnati Statistical Neighborhood Approximations (SNA) 2020, CAGIS (<a href="https://data.cincinnati-oh.gov/d/i9zh-juvu" target="_blank">data.cincinnati-oh.gov</a>). SNAs are built from census geography and differ from community council boundaries.</li>
+  <li><b>Tract boundaries</b>: US Census TIGERweb, 2010 census tracts (the paper's tract codes are 2010).</li>
+  <li><b>Base map</b>: US Census TIGERweb (current): city limits and other incorporated places, counties, states, rivers and lakes over 0.15 km², major streams, interstates.</li>
+  <li><b>Parcels, market value, taxes, delinquency, owner-occupancy, public housing</b>: Hamilton County Auditor parcel layer via CAGIS (<a href="https://data.cincinnati-oh.gov/d/g24g-2pi5" target="_blank">Hamilton County Parcel Polygons</a>). Owner-occupancy uses the owner-occupancy tax credit flag; public housing uses land-use class 645 or CMHA ownership. Parcels on a boundary count in both areas.</li>
+  <li><b>Crime</b>: Cincinnati Police Department reported crime (<a href="https://data.cincinnati-oh.gov/d/t9kw-3jfx" target="_blank">t9kw-3jfx</a>), ${D.city.open_period[0]} to ${D.city.open_period[1]}.</li>
+  <li><b>Residential tax abatements</b> (<a href="https://data.cincinnati-oh.gov/d/6ck4-ukva" target="_blank">6ck4-ukva</a>) and <b>vacant/foreclosed registrations</b> (<a href="https://data.cincinnati-oh.gov/d/w3jp-dfxy" target="_blank">w3jp-dfxy</a>).</li>
+  </ul>
+  <h4>Method notes</h4><ul class="take small">
+  <li>Tracts are assigned to a neighborhood by their centroid. Neighborhood census figures are population-weighted averages of tract values (mobility weighted by children), so neighborhood "median income" is an approximation.</li>
+  <li>Kentucky and Butler County candidates have census and paper data but no parcel or crime data here, because the Hamilton County Auditor and Cincinnati Police cover only their own areas.</li>
+  <li>The 10 nearest tracts are computed by centroid distance (within 5 miles) among tracts with Opportunity Atlas data, following the paper's Appendix E; they may differ slightly from the paper's own set.</li>
+  <li>Scripts that rebuild every number are in <code>dashboard/scripts/</code>.</li>
+  </ul>
+  <h4>Your notes</h4>
+  <p class="small muted">Shortlist changes and notes you type are saved in this browser. Export them to share or to fold into <code>data/notes.js</code>.</p>
+  <button class="btn" id="exportBtn">Export notes (JSON)</button> <button class="btn" id="resetBtn">Clear browser notes</button>
+  </div>`;
+  document.getElementById('exportBtn').onclick = () => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(local, null, 2)], { type: 'application/json' }));
+    a.download = 'hopevi-notes.json'; a.click();
+  };
+  document.getElementById('resetBtn').onclick = () => { if (confirm('Clear notes and shortlist changes saved in this browser?')) { localStorage.removeItem(LS); location.reload(); } };
+}
+
+// ---------- controls ----------
+document.querySelectorAll('#geoSeg button').forEach(b => b.onclick = () => {
+  geoMode = b.dataset.g; document.querySelectorAll('#geoSeg button').forEach(x => x.classList.toggle('on', x === b));
+  fillMetricSelect(); recolor();
+});
+document.getElementById('metric').onchange = e => { metricKey = e.target.value; recolor(); };
+document.getElementById('showSna').onchange = recolor;
+document.getElementById('showCmha').onchange = e => e.target.checked ? cmhaLayer.addTo(map) : cmhaLayer.remove();
+document.getElementById('dimOut').onchange = e => outsideMask.setStyle({ fillOpacity: e.target.checked ? 0.62 : 0 });
+document.getElementById('cityOnly').onchange = () => { restyleCands(); drawCands(); };
+
+fillMetricSelect(); recolor(); showLabels(); drawCandLabels(); buildCands(); buildNbhd(); sources(); intro();
+</script>
+</body>
+</html>
