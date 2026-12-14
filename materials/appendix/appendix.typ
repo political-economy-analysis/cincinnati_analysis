@@ -314,7 +314,7 @@ The federal share is therefore a *stack*, as in Winton Terrace Phase I:
 - ProPublica HUD property records OH004000209 and OH004000210: #link("https://projects.propublica.org/hud")[projects.propublica.org/hud]; NRHP nomination SG100008657 (Winton Terrace Historic District).
 - MLB, "2026 Community Makeover": #link("https://www.mlb.com/press-release/2026-community-makeover")[mlb.com]; LISC, WinMed: #link("https://www.lisc.org/our-resources/resource/winmed-city-west/")[lisc.org].
 - City of Cincinnati boards and commissions directory: #link("https://www.cincinnati-oh.gov/noncms/digs/commission/index.cfm?action=main.mayor")[cincinnati-oh.gov/noncms/digs/commission].
-- Banner photo in the memo: Cincinnati skyline (City of Cincinnati website). Logo: City of Cincinnati.
+- Banner photo in the memo and op-ed: Cincinnati skyline (City of Cincinnati website).
 
 = Code
 
