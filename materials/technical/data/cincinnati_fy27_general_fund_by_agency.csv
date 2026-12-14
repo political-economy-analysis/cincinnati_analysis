@@ -1,0 +1,129 @@
+department,agency_no,agency,gf_fy26,gf_fy27_orig,gf_fy27_update,change
+City Council,1,Councilmember E. Nolan,140470,140090,139980,-110
+City Council,2,Councilmember S. Walsh,140470,140090,139980,-110
+City Council,3,Councilmember A. Albi,140470,140090,139980,-110
+City Council,4,Councilmember R. James,0,0,139980,139980
+City Council,5,Councilmember J. Cramerding,140470,140090,139980,-110
+City Council,6,City Councilmembers,1172200,1168730,1201750,33020
+City Council,7,Councilmember M. Jeffreys,140470,140090,139980,-110
+City Council,8,Councilmember S. Johnson,140470,140090,139980,-110
+City Council,9,Councilmember M. Owens,140470,139990,139980,-10
+City Council,10,Councilmember V. Parks,140470,140090,0,-140090
+City Council,11,Councilmember J-M Kearney,140470,140090,139980,-110
+Office of the Mayor,1,Office of The Mayor,1152800,1164090,1189590,25500
+Clerk of Council,1,Office of The Clerk Of Council,822080,830900,780770,-50130
+City Manager,1,City Manager's Office,24697570,20647020,9760120,-10886900
+City Manager,2,Office of Budget & Evaluation,1326880,1353490,1359290,5800
+City Manager,3,Emergency Communications Center,18010950,18266070,21266620,3000550
+City Manager,4,Office of Environment and Sustainability,4451010,4320940,4261840,-59100
+City Manager,5,Office of Strategic Growth,0,0,1840830,1840830
+City Manager,6,Office of Procurement,1453600,1502580,1663900,161320
+City Manager,7,Performance and Data Analytics,2101930,2126610,2218410,91800
+City Manager,8,Internal Audit,560510,575270,539150,-36120
+Buildings & Inspections,1,"Buildings & Inspections, Licenses & Permits",16778950,18080360,19622430,1542070
+Buildings & Inspections,2,Property Maintenance Code Enforcement,0,0,0,0
+Citizen Complaint Authority,1,Citizen Complaint Authority,1326220,1360020,1467170,107150
+City Planning and Engagement,1,City Planning & Zoning,2115870,2074130,2169560,95430
+Economic Inclusion,1,Economic Inclusion,1543880,1591060,2579090,988030
+Enterprise Services,1,Convention Center,0,0,0,0
+Enterprise Services,2,Parking Facilities,203900,207800,462920,255120
+Enterprise Technology Solutions,1,Enterprise Technology Solutions,7809610,7922710,7973230,50520
+Enterprise Technology Solutions,2,CLEAR,0,0,0,0
+Finance,1,Office of The Director,432010,437170,438210,1040
+Finance,2,Accounts and Audits,1864880,1894600,2066240,171640
+Finance,3,Treasury,1375830,1398990,1451670,52680
+Finance,4,Risk Management,603390,589930,578930,-11000
+Finance,5,Income Tax,4144530,4191990,4186150,-5840
+Finance,6,Retirement,0,0,0,0
+Fire,1,Fire - Response,141745010,142324660,152772380,10447720
+Fire,2,Fire - Support Services,18544890,18554410,15641570,-2912840
+Health,1,Office of The Commissioner,0,0,0,0
+Health,2,Technical Resources,0,0,0,0
+Health,3,Community Health Services,0,0,0,0
+Health,4,Primary Health Care - Programs,0,0,0,0
+Health,5,Primary Health Care - Centers,0,0,0,0
+Health,6,School & Adolescent Health,0,0,0,0
+Human Resources,1,Human Resources,5479920,5596340,5429720,-166620
+Law,1,Law - Civil,7718810,7920760,7997290,76530
+Law,2,Law - Administrative Hearings & Prosecution,5013570,5138500,5368040,229540
+Law,3,Law - Real Estate,0,0,0,0
+Opportunity and Resident Services,1,Opportunity and Resident Services,1713990,1452220,17082690,15630470
+Opportunity and Resident Services,2,Housing Division,1253260,991310,0,-991310
+Opportunity and Resident Services,3,Economic Development and Major/Special Projects Division,2229360,2252400,0,-2252400
+Parks,1,Office of the Director,841070,858010,765760,-92250
+Parks,2,Operations and Facility Management,9424700,9517920,9415760,-102160
+Parks,3,Administration and Program Services,1873780,1895390,2650180,754790
+Police,1,Patrol Bureau,106688440,108277680,124905120,16627440
+Police,2,Investigations Bureau,23501430,23704830,31289350,7584520
+Police,3,Strategic Innovations Bureau,12812400,12913050,14878260,1965210
+Police,4,Administration Bureau,45456910,45460490,46067500,607010
+Public Services,1,Office of The Director,2071980,2086410,2019530,-66880
+Public Services,2,Traffic And Road Operations,500000,484000,0,-484000
+Public Services,3,Neighborhood Operations,12822470,12711230,13768210,1056980
+Public Services,4,City Facility Management,3384340,3318170,3356780,38610
+Public Services,5,Fleet Services,0,0,0,0
+Recreation,1,West Region,3069600,3111200,3089390,-21810
+Recreation,2,East Region,2629950,2654790,2674410,19620
+Recreation,3,Central Region,2744040,2783090,3135710,352620
+Recreation,4,Maintenance,4471760,4543530,4704860,161330
+Recreation,5,Golf,0,0,0,0
+Recreation,6,Athletics,3014200,2982000,3469010,487010
+Recreation,7,Support Services,4164310,4293410,3665670,-627740
+Sewers,1,Office of the Director,0,0,0,0
+Sewers,2,Wastewater Engineering,0,0,0,0
+Sewers,3,Wastewater Administration,0,0,0,0
+Sewers,4,Information Technology,0,0,0,0
+Sewers,5,Wastewater Treatment,0,0,0,0
+Sewers,6,MSD Millcreek Section,0,0,0,0
+Sewers,7,MSD Little Miami Section,0,0,0,0
+Sewers,8,MSD Muddy Creek,0,0,0,0
+Sewers,9,MSD Sycamore Section,0,0,0,0
+Sewers,10,MSD Taylor Creek Section,0,0,0,0
+Sewers,11,MSD Polk Run Section,0,0,0,0
+Sewers,12,WWT - Watershed,0,0,0,0
+Sewers,13,MSD Maintenance Section,0,0,0,0
+Sewers,14,Wastewater Collection,0,0,0,0
+Sewers,15,CS - Compliance Services,0,0,0,0
+Sewers,16,Sewer Backups (SBU),0,0,0,0
+Sewers,17,Debt Service,0,0,0,0
+Stormwater Management Utility,1,Stormwater Management Utility,0,0,0,0
+Transportation & Engineering,1,Office of The Director,846570,863890,1030970,167080
+Transportation & Engineering,2,Transportation Planning,396150,393240,214940,-178300
+Transportation & Engineering,3,Engineering,207280,110250,203190,92940
+Transportation & Engineering,4,Aviation,0,0,0,0
+Transportation & Engineering,5,Streetcar Operations,0,0,0,0
+Transportation & Engineering,6,Traffic Services,0,0,0,0
+Transportation & Engineering,7,Traffic Engineering,2702760,2642370,2729790,87420
+Water Works,1,Business Services,0,0,0,0
+Water Works,2,Commercial Services,0,0,0,0
+Water Works,3,Water Supply,0,0,0,0
+Water Works,4,Water Distribution,0,0,0,0
+Water Works,5,Water Quality and Treatment,0,0,0,0
+Water Works,6,Engineering,0,0,0,0
+Water Works,7,Information Technology,0,0,0,0
+Water Works,8,Division of Administration,0,0,0,0
+Water Works,9,Water Works Debt Service,0,0,0,0
+Non-Departmental Accounts,1,Contribution To City Pension,836760,834280,836760,2480
+Non-Departmental Accounts,2,Contribution to Total Benefit Arrangement (CRS),106000,105690,0,-105690
+Non-Departmental Accounts,3,Public Employees Assistance Program (PEAP),639000,637110,675700,38590
+Non-Departmental Accounts,4,Workers' Compensation Insurance,5176660,5161340,5913290,751950
+Non-Departmental Accounts,5,Police & Fire Fighters' Insurance,320000,312860,320000,7140
+Non-Departmental Accounts,6,State Unemployment Compensation,150000,149560,150000,440
+Non-Departmental Accounts,7,Lump Sum Payments,1574110,1897890,1268220,-629670
+Non-Departmental Accounts,8,Tuition Reimbursement,100000,97770,100000,2230
+Non-Departmental Accounts,9,Contribution to City Pension - Lump Sum Payments,0,0,0,0
+Non-Departmental Accounts,10,Audit And Examiner's Fees,454180,439790,454180,14390
+Non-Departmental Accounts,11,Hamilton County Auditor & Treasurer Fees,500000,488840,500000,11160
+Non-Departmental Accounts,12,General Fund Overhead,86440,83670,96970,13300
+Non-Departmental Accounts,13,Election Expense,560000,547500,250000,-297500
+Non-Departmental Accounts,14,CRA Application Fees,15000,14670,15000,330
+Non-Departmental Accounts,15,Judgments Against The City,900000,879910,1400000,520090
+Non-Departmental Accounts,16,Enterprise Software and Licenses,12683730,12403250,14842450,2439200
+Non-Departmental Accounts,17,Memberships & Publications,265000,259080,265000,5920
+Non-Departmental Accounts,18,Other City Obligations,286200,279800,289070,9270
+Non-Departmental Accounts,19,Downtown Special Improvement District,10000,9680,10000,320
+Non-Departmental Accounts,20,Cincinnati Music Hall,0,0,0,0
+Non-Departmental Accounts,21,The Port (Greater Cincinnati Redevelopment Authority),800000,677600,700000,22400
+Non-Departmental Accounts,22,Motorized & Construction Equipment,0,0,0,0
+Non-Departmental Accounts,23,Office & Technical Equipment,0,0,0,0
+Non-Departmental Accounts,24,Reserve For Contingencies,0,0,0,0
